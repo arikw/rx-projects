@@ -20,6 +20,7 @@ import { getReadmeCacheState, hasCachedReadme, readmeSlugFromSourceUrl, getReadm
 import { sanitizeMarkdownHtml } from '../lib/sanitize-md-html';
 import { pickCarouselReviews } from '../lib/pick-reviews';
 import { formatRating } from '../lib/aggregate-stats';
+import { readmeGalleryImages } from '../lib/readme-gallery';
 import { hasApkRelease } from '../lib/apk-release';
 import { resolveDisplayTitle } from '../lib/display-title';
 import { buildMediaItems } from '../lib/media-items';
@@ -456,11 +457,18 @@ for (const platform of project.sources) {
 const hasBanner = !!project.banner;
 const hasIcon = !!project.icon;
 // Carousel feed = videos (first) + screenshots, dedup'd by src.
-const mediaItems = buildMediaItems({ videos: project.videos, screenshots: project.screenshots });
+// No gallery from any source? Build one from the README's content images
+// (not linked, not icon-sized by their real dimensions).
+const readmeShots =
+  !(project.screenshots?.length || project.videos?.length) && readmeHtml
+    ? await readmeGalleryImages(readmeHtml, base)
+    : [];
+const galleryProject = readmeShots.length ? { ...project, screenshots: readmeShots } : project;
+const mediaItems = buildMediaItems({ videos: galleryProject.videos, screenshots: galleryProject.screenshots });
 // Aspect-ratio for the gallery envelope, measured from this project's
 // own screenshot dimensions. Falls back to null (→ CSS uses 16/9
 // default) when no measurement was possible.
-const galleryRatio = await computeGalleryRatio(project);
+const galleryRatio = await computeGalleryRatio(galleryProject);
 
 // ─── About-section source indicator ─────────────────────────────
 // Tells the visitor where the body content came from (and links
