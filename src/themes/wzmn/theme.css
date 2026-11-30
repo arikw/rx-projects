@@ -222,6 +222,13 @@ body { font-feature-settings: normal; }
 }
 
 /* A project's page: its name and section headings in the computer's font. */
+/* Project pages and their media viewer: square corners, like the rest of the
+   wzmn look — every card, image, button, chip, and the gallery's dots
+   (!important: the page's own scoped rules are more specific). */
+.detail, .detail *, .detail *::before, .detail *::after,
+.img-viewer, .img-viewer *, .img-viewer *::before, .img-viewer *::after {
+  border-radius: 0 !important;
+}
 .detail .hero-text h1 { font: 400 clamp(34px, 5vw, 48px)/1.05 var(--dos); color: var(--navy); letter-spacing: 0; }
 .detail .about-title,
 .detail .section-h { font: 400 28px/1.1 var(--dos); color: var(--navy); letter-spacing: 0; }
@@ -275,6 +282,25 @@ body { font-feature-settings: normal; }
 body.changes-hidden .wz-eye { color: var(--muted); }
 body.changes-hidden .wz-eye .n { background: var(--muted); }
 .wz-share--wide { display: flex; width: 100%; justify-content: center; padding: 12px; margin: 22px 0 40px; }
+
+/* Install with Obtainium (project pages): the Share button's shape, in
+   Obtainium's purple. On phones it's full width like Share, right above it. */
+.detail .install-cta .obtainium-button {
+  border-radius: 0;
+  font: 500 14px/1 var(--sans);
+  padding: 9px 12px;
+  border: 1px solid #321c92;
+  box-shadow: 3px 3px 0 var(--paper2);
+  background: linear-gradient(135deg, #9b58dc, #321c92);
+}
+.detail .install-cta .obtainium-button svg { width: 16px; height: 16px; }
+.detail .install-cta .obtainium-button:hover,
+.detail .install-cta .obtainium-button:focus-visible { filter: none; background: #321c92; box-shadow: 3px 3px 0 #9b58dc; }
+@media (max-width: 620px) {
+  .detail .install-cta .obtainium-button { display: flex; width: 100%; justify-content: center; padding: 12px; }
+  .detail .install-cta { margin-top: 22px; }
+  .detail .install-note { text-align: center; }
+}
 
 /* ---- Footer (Footer.astro) -------------------------------------------------
    A screen strip like the top bar closes the page. It replaces the
