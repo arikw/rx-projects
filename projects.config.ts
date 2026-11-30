@@ -146,10 +146,10 @@ const config: ProjectsConfig = {
     // },
   },
 
-  // Android apps released as APKs on their GitHub repo's Releases: the
-  // detail page gets an "Install with Obtainium" button (Obtainium installs
-  // and updates apps straight from GitHub releases) and a link to the latest
-  // release. Project ids (or URL slugs).
+  // "Install with Obtainium" on the detail page (Obtainium installs and
+  // updates apps straight from GitHub releases). Automatic for projects tagged
+  // `android` whose latest GitHub release ships an APK; list project ids (or
+  // URL slugs) here to add it to others.
   obtainium: [],
 
   // Project slugs to pin at the top of the page. Works for any source:
