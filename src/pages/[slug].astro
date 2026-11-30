@@ -464,6 +464,17 @@ const readmeShots =
     ? await readmeGalleryImages(readmeHtml, base)
     : [];
 const galleryProject = readmeShots.length ? { ...project, screenshots: readmeShots } : project;
+// Those images stay in the README text, small: a click opens the gallery's
+// viewer on the same image (script below), so the text keeps its context
+// without showing every image twice at full size.
+if (readmeShots.length && readmeHtml) {
+  const shots = new Set(readmeShots);
+  readmeHtml = readmeHtml.replace(/<img\b([^>]*?)\bsrc=(["'])([^"']+)\2([^>]*)>/gi, (tag, pre, q, src, post) =>
+    shots.has(src)
+      ? `<img${pre}src=${q}${src}${q}${post} class="readme-thumb" tabindex="0" role="button" aria-label="Open in the gallery">`
+      : tag,
+  );
+}
 const mediaItems = buildMediaItems({ videos: galleryProject.videos, screenshots: galleryProject.screenshots });
 // Aspect-ratio for the gallery envelope, measured from this project's
 // own screenshot dimensions. Falls back to null (→ CSS uses 16/9
@@ -999,6 +1010,22 @@ function projectGroups(p: Project): string[] {
       </div>
     </dialog>
   )}
+  <script>
+    // README images that are also in the gallery: open the gallery's viewer
+    // on the same image (by clicking that gallery slide).
+    document.querySelectorAll<HTMLImageElement>('.readme-body img.readme-thumb').forEach((img) => {
+      const open = () => {
+        const src = img.getAttribute('src') ?? '';
+        const slide = Array.from(document.querySelectorAll<HTMLButtonElement>('.gallery-slide-btn'))
+          .find((b) => b.dataset.imgSrc === src);
+        slide?.click();
+      };
+      img.addEventListener('click', open);
+      img.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(); }
+      });
+    });
+  </script>
   <script>
     // README / MDX images: mark them loaded so CSS drops the spinner.
     document.querySelectorAll<HTMLImageElement>('.readme-body img, .mdx-body img').forEach((img) => {
@@ -1660,6 +1687,21 @@ function projectGroups(p: Project): string[] {
   .readme-body :global(img[height][width]), .mdx-body :global(img[height][width]) {
     height: auto;
   }
+  /* README images that are also in the gallery: small, inline (several in a
+     row sit side by side), and open the gallery's viewer on click. */
+  .readme-body :global(img.readme-thumb) {
+    display: inline-block;
+    width: auto;
+    height: auto;
+    max-width: 140px;
+    max-height: 140px;
+    margin: 4px 6px 4px 0;
+    vertical-align: top;
+    cursor: zoom-in;
+    border: 1px solid var(--border);
+  }
+  .readme-body :global(img.readme-thumb:hover),
+  .readme-body :global(img.readme-thumb:focus-visible) { border-color: var(--accent); outline: none; }
   /* Once loaded, drop the spinner and its backdrop — they'd otherwise
      stay visible behind transparent images (icons, badges). The script
      at the end of the page sets data-loaded (the markdown sanitizer
