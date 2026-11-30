@@ -222,11 +222,12 @@ body { font-feature-settings: normal; }
 }
 
 /* A project's page: its name and section headings in the computer's font. */
-/* Project pages and their media viewer: square corners, like the rest of the
+/* Project pages, their media viewer, and the reviews carousel: square corners, like the rest of the
    wzmn look — every card, image, button, chip, and the gallery's dots
    (!important: the page's own scoped rules are more specific). */
 .detail, .detail *, .detail *::before, .detail *::after,
-.img-viewer, .img-viewer *, .img-viewer *::before, .img-viewer *::after {
+.img-viewer, .img-viewer *, .img-viewer *::before, .img-viewer *::after,
+.review-carousel, .review-carousel *, .review-carousel *::before, .review-carousel *::after {
   border-radius: 0 !important;
 }
 .detail .hero-text h1 { font: 400 clamp(34px, 5vw, 48px)/1.05 var(--dos); color: var(--navy); letter-spacing: 0; }
