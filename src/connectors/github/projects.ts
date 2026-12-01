@@ -125,14 +125,11 @@ export async function fetchGithubRepoProjects(input: GithubFetchInput): Promise<
     .filter((r) => r.name.toLowerCase() !== handleLower);
 
   const pagesCache = readPagesCache();
-  // Re-fetch entries that previously came back with a null title: the
-  // page might have gained one since, or the title fetch might succeed
-  // now that fetchPagesMeta follows <meta http-equiv="refresh"> chains
-  // (which catch SPA/locale-redirect stubs that have no <title> at the
-  // root). Entries with a stored title stay frozen.
-  const toFetch = keptRepos.filter(
-    (r) => r.has_pages && (!pagesCache.pages[r.name] || pagesCache.pages[r.name].title === null),
-  );
+  // Re-read every Pages site each build, so a renamed site (a new <title>
+  // or favicon) shows up; it's one request per site to github.io, outside
+  // the API's rate limit. A read that comes back without a title or favicon
+  // keeps the last known one (below), so a flaky fetch never blanks it.
+  const toFetch = keptRepos.filter((r) => r.has_pages);
   if (toFetch.length) {
     const results = await Promise.all(
       toFetch.map(async (r) => {
@@ -155,7 +152,14 @@ export async function fetchGithubRepoProjects(input: GithubFetchInput): Promise<
         return [r.name, { pagesUrl, favicon, title }] as const;
       }),
     );
-    for (const [name, entry] of results) pagesCache.pages[name] = entry;
+    for (const [name, entry] of results) {
+      const prev = pagesCache.pages[name];
+      pagesCache.pages[name] = {
+        pagesUrl: entry.pagesUrl,
+        favicon: entry.favicon ?? prev?.favicon ?? null,
+        title: entry.title ?? prev?.title ?? null,
+      };
+    }
     writePagesCache(pagesCache);
   }
 
