@@ -176,6 +176,7 @@ function manualOrigins(): ConnectorResult[] {
         firstReleased: fact.firstReleased,
         stats: fact.stats,
         retired: fact.retired,
+        icon: fact.icon,
       },
     });
   }

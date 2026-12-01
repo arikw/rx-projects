@@ -16,6 +16,9 @@ export type ManualOrigin = {
    *  so the only way to express "this project is retired" for a Play / CWS
    *  origin is via this manual hint. */
   retired?: boolean;
+  /** The project's icon, when no connector finds one (e.g. a Windows app's
+   *  .ico in its repo). An absolute URL. */
+  icon?: string;
 };
 
 export type ManualProject = {
