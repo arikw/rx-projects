@@ -20,7 +20,7 @@ import { getReadmeCacheState, hasCachedReadme, readmeSlugFromSourceUrl, getReadm
 import { sanitizeMarkdownHtml } from '../lib/sanitize-md-html';
 import { pickCarouselReviews } from '../lib/pick-reviews';
 import { formatRating } from '../lib/aggregate-stats';
-import { readmeGalleryImages } from '../lib/readme-gallery';
+import { readmeGalleryImages, dropOpeningBanner } from '../lib/readme-gallery';
 import { hasApkRelease } from '../lib/apk-release';
 import { resolveDisplayTitle } from '../lib/display-title';
 import { buildMediaItems } from '../lib/media-items';
@@ -464,6 +464,9 @@ const readmeShots =
     ? await readmeGalleryImages(readmeHtml, base)
     : [];
 const galleryProject = readmeShots.length ? { ...project, screenshots: readmeShots } : project;
+// An opening banner image (still the gallery's first slide) isn't repeated
+// at the top of the README text.
+if (readmeHtml) readmeHtml = await dropOpeningBanner(readmeHtml, base);
 // Those images stay in the README text, small: a click opens the gallery's
 // viewer on the same image (script below), so the text keeps its context
 // without showing every image twice at full size.

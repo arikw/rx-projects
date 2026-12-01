@@ -30,3 +30,24 @@ export async function readmeGalleryImages(html: string, base: string): Promise<s
   }
   return out;
 }
+
+/** Width / height from which a README's opening image counts as a banner. */
+const BANNER_RATIO = 1.6;
+
+/** If the README opens (after its stripped H1) with a single image that is a
+ *  banner by its real size — wide art like a repo's social preview — drop it
+ *  from the text: it's the card's image and the gallery's first slide
+ *  already, and squeezed into the text it reads like an icon. */
+export async function dropOpeningBanner(html: string, base: string): Promise<string> {
+  const m = html.match(/^\s*(?:<p\b[^>]*>\s*)?(?:<a\b[^>]*>\s*)?<img\b[^>]*?\bsrc=["']([^"']+)["'][^>]*>(?:\s*<\/a>)?(?:\s*<\/p>)?/i);
+  if (!m || !m[1].startsWith(base)) return html;
+  const file = resolve(process.cwd(), 'public', m[1].slice(base.length).split(/[?#]/)[0]);
+  if (!existsSync(file)) return html;
+  try {
+    const { width, height } = await sharp(file).metadata();
+    if (width && height && width / height >= BANNER_RATIO) return html.slice(m[0].length);
+  } catch {
+    /* unreadable — keep it */
+  }
+  return html;
+}
