@@ -2,6 +2,7 @@ import type { ConnectorResult, ProjectKind } from '../../types/project';
 import { loadFixture, isPlaceholderHandle } from '../../lib/fixtures';
 import { pagesUrlFor, fetchPagesMeta, readPagesCache, writePagesCache } from './pages';
 import { detectContentLanguage } from '../../lib/content-language';
+import { fetchSocialImages } from './social-images';
 
 const MOBILE_TOPICS = new Set([
   'android',
@@ -163,6 +164,10 @@ export async function fetchGithubRepoProjects(input: GithubFetchInput): Promise<
     writePagesCache(pagesCache);
   }
 
+  // Custom social preview images → the card banner (the card shows it alone;
+  // the project page keeps the icon in its header).
+  const socialImages = await fetchSocialImages(handle, keptRepos.map((r) => r.name), token);
+
   // Android apps without a Pages favicon: their store icon from the source.
   const androidIcons = new Map<string, string>();
   await Promise.all(
@@ -213,6 +218,7 @@ export async function fetchGithubRepoProjects(input: GithubFetchInput): Promise<
         // matching how no-Pages github repos render. The Pages URL still
         // surfaces via `homepage` so the "ships as a site" signal isn't lost.
         icon: pagesEntry?.favicon ?? androidIcons.get(r.name) ?? undefined,
+        banner: socialImages.get(r.name),
         stats: { stars: r.stargazers_count, forks: r.forks_count },
       },
     };
