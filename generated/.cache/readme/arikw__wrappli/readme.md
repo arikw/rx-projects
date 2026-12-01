@@ -6,7 +6,9 @@ Share a link to Wrappli (or type an address), check the name, icon and color it 
 site, and tap **Create app**. Wrappli builds the app right on your phone and installs it. No
 computer, no server, no account.
 
-<p><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.png" width="200" alt="Your apps"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_new_app.png" width="200" alt="New app"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_app_menu.png" width="200" alt="An app and its menu"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_edit.png" width="200" alt="Edit an app"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_icon_color.png" width="200" alt="Choosing the icon's background"></p>
+## Screenshots
+
+<p><img src="fastlane/metadata/android/en-US/images/phoneScreenshots/1_home.png" width="140" alt="Your apps"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/2_new_app.png" width="140" alt="New app"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/3_app_menu.png" width="140" alt="An app and its menu"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/4_edit.png" width="140" alt="Edit an app"> <img src="fastlane/metadata/android/en-US/images/phoneScreenshots/5_icon_color.png" width="140" alt="Choosing the icon's background"></p>
 
 ## Why separate apps
 
@@ -30,15 +32,19 @@ home-screen shortcut:
   opened, the app reads its own site and offers the real name and icon. A shared link's title and
   picture are used when nothing better is found.
 - Edit an app any time: name, address, colors, icon (from the site or the gallery), icon
-  background (previewed on the icon itself), icon size and shape. Your own choices are never
+  background (previewed on the icon itself), icon size and shape, removal of the image's own
+  background, and a color laid over the image (whole image, all but its lightest or darkest
+  color, all but one color you pick, or Photoshop-like blends). Your own choices are never
   overwritten by the site.
 - New apps are offered for the home screen; **Copy** makes a second, separate app of the same site
   (another account).
+- Arrange your apps in Wrappli (**Reorder apps**), and a home screen widget, **Wrappli apps**,
+  with all of them, the ones you use most first.
 
 **Inside each app**
 - A header bar with the page title or address, or a floating menu button you can drag to any
-  edge. The menu: reload, copy link, share, open in the browser, home, site permissions, and
-  **Manage in Wrappli**.
+  edge. The menu: reload, reader view, **find in page**, copy link, share, open in the browser,
+  home, text and zoom, site permissions, and **Manage in Wrappli**.
 - Pull to refresh, a loading line, the back button, long press on links and images (open, copy,
   share), site shortcuts on a long press of the app icon, and the app in Android's Share menu when
   the site accepts shares.
@@ -61,6 +67,14 @@ home-screen shortcut:
   is encrypted for the app on your phone. Wrappli's **Notifications** screen shows which apps send
   them, when they last did, and stops any of them. A notification can also be turned off for a
   whole app in its settings.
+- **Reader view** on pages with an article: the text and pictures alone, in plain type, with
+  larger or smaller text (Mozilla's Readability, the code behind Firefox's Reader View).
+- **Text and zoom** per app: text size of pages, and pinch to zoom on every site, also where the
+  site turns zooming off.
+- **Ad and tracker blocking**, off until you turn it on: the lists RethinkDNS offers (its
+  recommended ones to start, or any you choose from its catalog), plus EasyList's page rules to
+  hide the empty spaces ads leave. Wrappli downloads the lists only when you turn this on, choose
+  lists or tap **Update now**. Each app can turn it off for its site from its menu.
 - Theme per app (like the phone, light or dark) and darkening of sites without a dark design.
 - Connection safety: plain `http://` is blocked or upgraded to https, unless you allow it for the
   app (everywhere or on the local network only). For a site with a certificate the phone does not

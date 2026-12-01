@@ -76,6 +76,11 @@
       "pagesUrl": "https://arikw.github.io/tooleap-website/",
       "favicon": "https://tooleap.com/images/favicon/favicon-196x196.png",
       "title": "Tooleap - Your App on Top"
+    },
+    "medication-timing-pwa": {
+      "pagesUrl": "https://arikw.github.io/medication-timing-pwa/",
+      "favicon": "https://arikw.github.io/medication-timing-pwa/icons/icon.svg",
+      "title": "מתי לקחת"
     }
   }
 }
