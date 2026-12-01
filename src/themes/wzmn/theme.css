@@ -284,6 +284,49 @@ body.changes-hidden .wz-eye { color: var(--muted); }
 body.changes-hidden .wz-eye .n { background: var(--muted); }
 .wz-share--wide { display: flex; width: 100%; justify-content: center; padding: 12px; margin: 22px 0 40px; }
 
+/* The gallery on project pages: no box of its own — its heading looks like
+   "About" (the DOS face over a rule), the slides sit on the page — no
+   scrollbar under them (the dots show the position), and the arrows are
+   the Share button's square, inside the slides' edges. Selectors carry
+   .main-col to outrank the page's own scoped rules. */
+.detail .main-col .gallery-section {
+  margin: 0 0 2.5rem;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+.detail .main-col .gallery-section-title {
+  margin: 0 0 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid var(--border);
+  font: 400 28px/1.1 var(--dos);
+  color: var(--navy);
+  text-transform: none;
+  letter-spacing: 0;
+}
+.detail .main-col .gallery-track { scrollbar-width: none; }
+.detail .main-col .gallery-track::-webkit-scrollbar { display: none; }
+.detail .main-col .carousel-arrow {
+  color: var(--navy);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: 3px 3px 0 var(--paper2);
+}
+.detail .main-col .carousel-arrow:hover:not(:disabled),
+.detail .main-col .carousel-arrow:focus-visible {
+  background: var(--navy);
+  color: var(--on-accent);
+  border-color: var(--navy);
+  box-shadow: 3px 3px 0 var(--blue);
+  transform: translateY(-50%);
+  outline: none;
+}
+.detail .main-col .gallery-prev { left: 10px; }
+.detail .main-col .gallery-next { right: 10px; }
+@media (max-width: 600px) {
+  .detail .main-col .gallery-section { margin-left: 0; margin-right: 0; padding: 0; }
+}
+
 /* Install with Obtainium (project pages): the Share button's shape, in
    Obtainium's purple. On phones it's full width like Share, right above it. */
 .detail .install-cta .obtainium-button {
