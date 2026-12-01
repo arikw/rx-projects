@@ -74,6 +74,8 @@ const config: ProjectsConfig = {
       ...baseConfig.sources.github,
       // Forks that are apps of their own (released as APKs on their Releases).
       includeRepos: ['messages', 'r-recorder'],
+      // This dashboard's own repo: a card linking back to the page itself.
+      excludeRepos: [...baseConfig.sources.github.excludeRepos, 'rx-projects'],
     },
     chrome: {
       ...baseConfig.sources.chrome,
