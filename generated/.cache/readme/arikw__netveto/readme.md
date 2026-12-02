@@ -1,6 +1,6 @@
 # NetVeto
 
-<p align="center"><img src=".github/netveto-banner.png" alt="NetVeto: an interactive firewall for Windows. Asks before a program reaches the network, and remembers your answers."></p>
+<p align="center"><img src=".github/netveto-banner.png" alt="NetVeto: an interactive firewall for Windows"></p>
 
 An interactive firewall for Windows: it asks you each time a program tries to reach the network,
 and remembers your answers.
@@ -29,7 +29,7 @@ then on the firewall answers by itself.
 
 **The question:** a program wants to connect. Allow or block it, always or for a while, or decide per destination.
 
-<p align="center"><img src=".github/screenshots/question.png" width="480" alt="The question window: a program wants to connect; allow or block it, always or for a while, or decide per destination"></p>
+<p><img src=".github/screenshots/question.png" width="480" alt="The question window: a program wants to connect; allow or block it, always or for a while, or decide per destination"></p>
 
 **Programs and rules:** what each program may do, in plain words, and the choice for everything else.
 

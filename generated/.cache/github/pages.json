@@ -9,8 +9,8 @@
     },
     "rx-tech-blog": {
       "pagesUrl": "https://arikw.github.io/rx-tech-blog/",
-      "favicon": "https://wzmn.net/blog/favicon.svg",
-      "title": "RX Tech Blog"
+      "favicon": "https://wzmn.net/favicon.svg",
+      "title": "WZMN Tech Blog"
     },
     "claude-code-matrix-bridge": {
       "pagesUrl": "https://arikw.github.io/claude-code-matrix-bridge/",
@@ -80,7 +80,7 @@
     "medication-timing-pwa": {
       "pagesUrl": "https://arikw.github.io/medication-timing-pwa/",
       "favicon": "https://arikw.github.io/medication-timing-pwa/icons/icon.svg",
-      "title": "מתי לקחת"
+      "title": "Med Timing"
     }
   }
 }

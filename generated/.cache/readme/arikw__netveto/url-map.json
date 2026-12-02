@@ -2,10 +2,10 @@
   "version": 1,
   "_generated": "Auto-generated. Maps original upstream image URLs (from a README) to local served paths. Maintained by src/lib/readme-cache.ts. Delete to force re-fetch.",
   "map": {
-    "https://raw.githubusercontent.com/arikw/netveto/master/.github/screenshots/question.png": "_cache/readme/arikw__netveto/d88baffc627547b0.png",
-    "https://raw.githubusercontent.com/arikw/netveto/master/.github/screenshots/now.png": "_cache/readme/arikw__netveto/e4b6a5730b1bf64e.png",
-    "https://raw.githubusercontent.com/arikw/netveto/master/.github/screenshots/rules.png": "_cache/readme/arikw__netveto/c5e4dcbb3d8a3202.png",
     "https://raw.githubusercontent.com/arikw/netveto/master/.github/netveto-banner.png": "_cache/readme/arikw__netveto/bfc8b68bffb31efb.png",
-    "https://raw.githubusercontent.com/arikw/netveto/master/.github/screenshots/log.png": "_cache/readme/arikw__netveto/2b9abcfbd5f2f9e9.png"
+    "https://raw.githubusercontent.com/arikw/netveto/master/.github/screenshots/question.png": "_cache/readme/arikw__netveto/d88baffc627547b0.png",
+    "https://raw.githubusercontent.com/arikw/netveto/master/.github/screenshots/rules.png": "_cache/readme/arikw__netveto/c5e4dcbb3d8a3202.png",
+    "https://raw.githubusercontent.com/arikw/netveto/master/.github/screenshots/log.png": "_cache/readme/arikw__netveto/2b9abcfbd5f2f9e9.png",
+    "https://raw.githubusercontent.com/arikw/netveto/master/.github/screenshots/now.png": "_cache/readme/arikw__netveto/e4b6a5730b1bf64e.png"
   }
 }

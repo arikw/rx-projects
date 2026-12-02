@@ -31,6 +31,7 @@
     "https://raw.githubusercontent.com/arikw/r-recorder/master/fastlane/metadata/android/en-US/images/icon.png": "#f3463d",
     "https://raw.githubusercontent.com/arikw/messages/main/fastlane/metadata/android/en-US/images/icon.png": "#0b6a1b",
     "https://raw.githubusercontent.com/arikw/wrappli/master/fastlane/metadata/android/en-US/images/icon.png": "#208f75",
-    "https://arikw.github.io/medication-timing-pwa/icons/icon.svg": "#557967"
+    "https://arikw.github.io/medication-timing-pwa/icons/icon.svg": "#557967",
+    "https://wzmn.net/favicon.svg": "#e3e8df"
   }
 }
