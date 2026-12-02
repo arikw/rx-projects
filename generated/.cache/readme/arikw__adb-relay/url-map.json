@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "_generated": "Auto-generated. Maps original upstream image URLs (from a README) to local served paths. Maintained by src/lib/readme-cache.ts. Delete to force re-fetch.",
+  "map": {
+    "https://raw.githubusercontent.com/arikw/adb-relay/master/docs/social-preview.png": "_cache/readme/arikw__adb-relay/40140ea49ecd145a.png",
+    "https://raw.githubusercontent.com/arikw/adb-relay/master/docs/screenshots/status.png": "_cache/readme/arikw__adb-relay/3e2b98fbf65c6aac.png",
+    "https://raw.githubusercontent.com/arikw/adb-relay/master/docs/screenshots/commands.png": "_cache/readme/arikw__adb-relay/7f6b8faf922ebd64.png"
+  }
+}

@@ -41,5 +41,6 @@
   "rate-limited-queue": null,
   "docker-compose-webhook": null,
   "nuxt-with-vue-cli-poc": null,
-  "dockerized-android-debug-tools-poc": null
+  "dockerized-android-debug-tools-poc": null,
+  "adb-relay": "https://repository-images.githubusercontent.com/1481275576/bb09804e-ca8d-405e-bfc9-fad2348b8408"
 }
