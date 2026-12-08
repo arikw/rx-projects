@@ -15,12 +15,11 @@ import { Marked } from 'marked';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import CardSources from '../components/CardSources.astro';
-import CardStats from '../components/CardStats.astro';
 import { loadProjects } from '../lib/load-projects';
 import { getReadmeCacheState, hasCachedReadme, readmeSlugFromSourceUrl, getReadmeMeta } from '../lib/readme-cache';
 import { sanitizeMarkdownHtml } from '../lib/sanitize-md-html';
 import { pickCarouselReviews } from '../lib/pick-reviews';
-import { formatRating } from '../lib/aggregate-stats';
+import { formatRating, formatStat } from '../lib/aggregate-stats';
 import { readmeGalleryImages, dropOpeningBanner } from '../lib/readme-gallery';
 import { hasApkRelease } from '../lib/apk-release';
 import { resolveDisplayTitle } from '../lib/display-title';
@@ -363,6 +362,8 @@ const obtainium =
       }
     : null;
 const stats: StatChip[] = [];
+// Phones: the header's tiles — the most telling numbers, at most four.
+const heroTiles: Array<{ value: string; label: string }> = [];
 if (project.stats.stars) stats.push({ label: '★ Stars', value: formatNumber(project.stats.stars) });
 if (project.stats.forks) stats.push({ label: 'Forks', value: formatNumber(project.stats.forks) });
 if (project.stats.dependents) stats.push({
@@ -402,6 +403,19 @@ if (project.year) {
   }
 }
 if (project.language) stats.push({ label: 'Language', value: project.language });
+{
+  const st = project.stats;
+  const tile = (n: number | undefined, label: string) => { if (n && n > 0) heroTiles.push({ value: formatStat(n), label }); };
+  tile(st.users, project.retired ? 'Past users' : 'Users');
+  tile((st.downloads ?? 0) + (st.installs?.value ?? 0), 'Downloads');
+  tile(st.stars, 'Stars');
+  if (st.rating) heroTiles.push({ value: `${formatRating(st.rating.average)}★`, label: 'Rating' });
+  tile(st.dependents, 'Dependents');
+  tile(st.forks, 'Forks');
+  heroTiles.splice(3);
+  const yearStat = stats.find((x) => x.label === 'Released' || x.label === 'Period');
+  if (yearStat) heroTiles.push({ value: yearStat.value, label: yearStat.label });
+}
 
 // Source-platform chips: build from sources[] + sourceUrls map.
 // `sourceUrls` is keyed by source-GROUP (e.g. `android` covers
@@ -637,11 +651,15 @@ function projectGroups(p: Project): string[] {
         </div>
         {/* Phones: the card's number row, and a jump to the full Stats box,
             which there sits below the whole README. */}
-        {stats.length > 0 && (
-          <a class="hero-stats-mobile" href="#stats" aria-label="All stats">
-            <CardStats project={project} yearStyle="inline" plain />
-            <svg class="hero-stats-go" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          </a>
+        {heroTiles.length > 0 && (
+          <nav class="hero-stats-mobile" aria-label="Stats">
+            {heroTiles.map((t) => (
+              <a class="hero-tile" href="#stats">
+                <span class="hero-tile-value">{t.value}</span>
+                <span class="hero-tile-label">{t.label}</span>
+              </a>
+            ))}
+          </nav>
         )}
         {obtainium && (
           <div class="install-cta">
@@ -1220,28 +1238,31 @@ function projectGroups(p: Project): string[] {
      collapse (880px). */
   .hero-chips-mobile { display: none; margin-top: 0.7rem; }
   .hero-stats-mobile { display: none; }
-  .hero-stats-mobile :global(.card-stats) { margin: 0; padding: 0; flex: 1; }
-  .hero-stats-mobile :global(.card-stats) { column-gap: 16px; }
-  .hero-stats-mobile :global(.card-stat) { cursor: inherit; }
-  /* Spacing instead of dots: a wrapped line would start with a dot. */
-  .hero-stats-mobile :global(.card-stat::before) { display: none; }
-  .hero-stats-go { width: 18px; height: 18px; flex: none; }
+  .hero-tile {
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 4px 7px;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background: var(--card-bg);
+    color: var(--fg);
+    text-decoration: none;
+  }
+  .hero-tile-value { font-size: 1.15rem; font-weight: 700; line-height: 1.1; font-feature-settings: 'tnum'; white-space: nowrap; }
+  .hero-tile-label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; }
   #stats { scroll-margin-top: 1rem; }
   .hero-chips-mobile :global(.card-sources) { justify-content: flex-start; }
   @media (max-width: 880px) {
     .hero-chips-mobile { display: block; }
-    /* The number row is itself the way to the full Stats box. */
+    /* Phones: tiles of the main numbers; each leads to the full Stats box. */
     .hero-stats-mobile {
       display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-top: 0.8rem;
-      padding: 8px 12px;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--card-bg);
-      color: var(--fg);
-      text-decoration: none;
+      gap: 8px;
+      margin-top: 0.9rem;
     }
   }
 
