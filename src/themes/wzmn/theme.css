@@ -242,6 +242,16 @@ body { font-feature-settings: normal; }
 .wz-top-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .wz-top-row > .eyebrow,
 .wz-top-row > .back { margin-top: 0; margin-bottom: 0; }
+/* The project page's own .back rule (a bottom margin) outranks the line
+   above; without it the link sits above Share's middle. */
+.detail .wz-top-row > .back { margin: 0; display: inline-flex; align-items: center; }
+.detail .wz-top-row > .back .back-chevron { vertical-align: 0; }
+/* Phones: the Back / Share line close under the black bar (~14px), as in
+   the owner's mockup — not the page's 24px plus the project page's 16px. */
+@media (max-width: 620px) {
+  .detail { padding-top: 0; margin-top: -10px; }
+  .detail > .wz-top-row { margin-top: -16px; }
+}
 .hero > .wz-top-row,
 .detail > .wz-top-row { margin-bottom: 12px; }
 .wz-share {
@@ -346,7 +356,7 @@ body.changes-hidden .wz-eye .n { background: var(--muted); }
    the offset shadow — instead of pale chips that sink into the page. Below
    them, the card's number row and a small All stats button down to the full
    Stats box. */
-.detail .hero-chips-mobile .card-sources { gap: 8px; }
+.detail .hero-chips-mobile .card-sources { gap: 8px; display: flex; flex-wrap: wrap; width: 100%; }
 .detail .hero-chips-mobile .card-source {
   font: 500 14px/1 var(--sans);
   letter-spacing: 0;
