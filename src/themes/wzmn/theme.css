@@ -251,6 +251,9 @@ body { font-feature-settings: normal; }
 .hero-title { margin-bottom: 44px; }
 .hero-title:has(+ .site-about--hero) { margin-bottom: 16px; }
 .site-about--hero { margin-bottom: 44px; }
+/* More room before the gallery (it follows a dense row of boxes): 72px,
+   as on phones (the page's 48px gap + 24). */
+@media (min-width: 601px) { .projects > .section-head { margin-top: 24px; } }
 
 /* Share (share.ts): on the line above the heading, at its right; on phones
    full width, near the end of the main page or under a project's top. */
