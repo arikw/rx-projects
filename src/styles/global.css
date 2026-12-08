@@ -2273,3 +2273,68 @@ a.filter-chip {
   }
 }
 
+
+/* ui.filterStyle 'dropdowns' (FilterBar's script): one line of buttons, each
+   naming its filter and the current choice; its chips open as a list below. */
+.filter-bar--dropdowns {
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.filter-bar--dropdowns .filter-row { position: relative; display: block; }
+.filter-bar--dropdowns .filter-row[hidden] { display: none; }
+.filter-dd {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 10px 7px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--card-bg);
+  color: var(--fg);
+  font: inherit;
+  font-size: 0.88rem;
+  cursor: pointer;
+}
+.filter-dd:hover { border-color: var(--accent); }
+.filter-dd-name { color: var(--muted); }
+.filter-dd.is-set { border-color: var(--accent); }
+.filter-dd-value { font-weight: 600; max-width: 14em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.filter-dd-name:has(+ .filter-dd-value)::after { content: ':'; }
+.filter-dd-chevron { width: 16px; height: 16px; transition: transform 0.15s; }
+.filter-row.is-open .filter-dd-chevron { transform: rotate(180deg); }
+.filter-bar--dropdowns .filter-row > .filter-chips {
+  display: none;
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  z-index: 20;
+  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
+  gap: 2px;
+  min-width: 220px;
+  max-width: calc(100vw - 32px);
+  max-height: min(60vh, 420px);
+  overflow: auto;
+  padding: 6px;
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12);
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+.filter-bar--dropdowns .filter-row.align-end > .filter-chips { left: auto; right: 0; }
+.filter-bar--dropdowns .filter-row.is-open > .filter-chips { display: flex; }
+.filter-bar--dropdowns .filter-chip {
+  justify-content: space-between;
+  border-color: transparent;
+  border-radius: 6px;
+  padding: 7px 10px;
+  cursor: pointer;
+}
+/* Every tag in the list (it scrolls), no "+N more". */
+.filter-bar--dropdowns .filter-chip--overflow[hidden] { display: inline-flex; }
+.filter-bar--dropdowns [data-tag-toggle] { display: none; }
+.filter-bar--dropdowns .filter-chips-sep { align-self: auto; width: auto; height: 1px; margin: 4px 2px; }

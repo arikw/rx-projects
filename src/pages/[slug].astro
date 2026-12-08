@@ -372,7 +372,16 @@ if (project.stats.dependents) stats.push({
   value: formatNumber(project.stats.dependents),
   title: 'Other npm packages that depend on this one',
 });
-if (project.stats.users) stats.push({ label: 'Users', value: formatNumber(project.stats.users) });
+if (project.stats.users || project.peakUsers) {
+  // The peak shows only when it's above today's count: "Peak 20K · Jun 2026".
+  const pk = project.peakUsers;
+  const now = project.stats.users ?? 0;
+  const peakNote = pk && pk.value > now
+    ? `Peak ${formatNumber(pk.value)} · ${new Date(pk.at + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })}`
+    : undefined;
+  if (now) stats.push({ label: 'Users', value: formatNumber(now), ...(peakNote ? { note: peakNote } : {}) });
+  else if (pk) stats.push({ label: 'Peak users', value: formatNumber(pk.value), note: peakNote?.replace(/^Peak \S+ · /, '') });
+}
 const DOWNLOAD_SOURCE_LABELS: Record<string, string> = {
   github: 'GitHub releases', npm: 'npm', docker: 'Docker Hub', gnome: 'GNOME Extensions',
   'google-play': 'Google Play', firefox: 'Firefox Add-ons', thunderbird: 'Thunderbird Add-ons',

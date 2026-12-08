@@ -1,4 +1,5 @@
 ---
+import config from '../lib/load-config';
 interface SourceEntry {
   key: string;
   label: string;
@@ -36,8 +37,9 @@ const hasOverflow = overflowTags.length > 0;
 const hasTags = primaryTags.length > 0 || hasOverflow;
 const hasLanguages = languages.length > 0;
 const hasStatuses = statuses.length > 0;
+const dropdowns = config.ui.filterStyle === 'dropdowns';
 ---
-<div class="filter-bar" role="group" aria-label="Filter and sort projects">
+<div class:list={['filter-bar', { 'filter-bar--dropdowns': dropdowns }]} role="group" aria-label="Filter and sort projects">
   <div class="filter-row" aria-label="Filter by source">
     <span class="filter-label">Source</span>
     <div class="filter-chips">
@@ -214,5 +216,87 @@ const hasStatuses = statuses.length > 0;
     document.addEventListener('DOMContentLoaded', initScrollFades);
   } else {
     initScrollFades();
+  }
+
+  // ui.filterStyle 'dropdowns': each filter row's label becomes a button
+  // naming the current choice ("Tag: android"), and its chips a list that
+  // opens under it. The chips stay the same buttons, so the gallery's own
+  // filter logic is untouched; rows it adds later (Status, Changes) are
+  // turned into dropdowns as they appear.
+  const CHEVRON = '<svg class="filter-dd-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+  function chipText(c: HTMLElement): string {
+    return (c.firstChild?.textContent ?? c.textContent ?? '').trim();
+  }
+  /** A chip that means "no filter" — All / Any (an empty data-* value). */
+  function isDefaultChip(c: HTMLElement): boolean {
+    return Object.values(c.dataset).some((v) => v === '');
+  }
+
+  function initDropdowns() {
+    const bar = document.querySelector<HTMLElement>('.filter-bar--dropdowns');
+    if (!bar) return;
+    const closeAll = (except?: HTMLElement) => {
+      bar.querySelectorAll<HTMLElement>('.filter-row.is-open').forEach((r) => {
+        if (r === except) return;
+        r.classList.remove('is-open');
+        r.querySelector('.filter-dd')?.setAttribute('aria-expanded', 'false');
+      });
+    };
+
+    const setup = (row: HTMLElement) => {
+      const label = row.querySelector<HTMLElement>(':scope > .filter-label');
+      const chips = row.querySelector<HTMLElement>(':scope > .filter-chips');
+      if (!label || !chips || row.querySelector(':scope > .filter-dd')) return;
+      const name = label.textContent?.trim() ?? '';
+      const isSort = row.classList.contains('filter-row--sort');
+      const multi = row.classList.contains('filter-row--changes');
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'filter-dd';
+      btn.setAttribute('aria-expanded', 'false');
+      label.hidden = true;
+      row.insertBefore(btn, chips);
+
+      const update = () => {
+        const picked = Array.from(chips.querySelectorAll<HTMLElement>('.filter-chip[aria-pressed="true"]'))
+          .filter((c) => !isDefaultChip(c))
+          .map(chipText);
+        const value = picked.join(', ');
+        btn.classList.toggle('is-set', !!value && !(isSort && value === 'Featured'));
+        btn.innerHTML = `<span class="filter-dd-name">${name}</span>${value ? `<span class="filter-dd-value">${value}</span>` : ''}${CHEVRON}`;
+      };
+      update();
+      new MutationObserver(update).observe(chips, { subtree: true, childList: true, attributes: true, attributeFilter: ['aria-pressed'] });
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const open = !row.classList.contains('is-open');
+        closeAll(row);
+        row.classList.toggle('is-open', open);
+        btn.setAttribute('aria-expanded', String(open));
+        // Keep the list on screen: open it leftwards when it would overflow.
+        row.classList.remove('align-end');
+        if (open && chips.getBoundingClientRect().right > document.documentElement.clientWidth - 8) row.classList.add('align-end');
+      });
+      chips.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const chip = (e.target as HTMLElement).closest('.filter-chip');
+        // One pick closes the list; Changes takes several picks.
+        if (chip && !multi && !chip.matches('[data-tag-toggle]')) setTimeout(() => closeAll(), 0);
+      });
+    };
+
+    bar.querySelectorAll<HTMLElement>('.filter-row').forEach(setup);
+    new MutationObserver(() => bar.querySelectorAll<HTMLElement>('.filter-row').forEach(setup))
+      .observe(bar, { childList: true });
+    document.addEventListener('click', () => closeAll());
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initDropdowns);
+  } else {
+    initDropdowns();
   }
 </script>

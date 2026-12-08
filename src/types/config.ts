@@ -437,6 +437,10 @@ export type ProjectsConfig = {
      *  stats; the same links stay on each project's detail page
      *  ("Find it on" / "Homepage"). */
     cardLinks?: boolean;
+    /** How the gallery's filters show: 'rows' (default) — a labelled row of
+     *  chips per filter; 'dropdowns' — one line of buttons ("Tag: android ▾"),
+     *  each opening its list of chips. */
+    filterStyle?: 'rows' | 'dropdowns';
     /** Initial colour scheme when the visitor has no stored override.
      *   - `'auto'` (default) — follow the OS `prefers-color-scheme` media query.
      *   - `'light'` — always render light by default.
