@@ -374,15 +374,15 @@ if (project.stats.dependents) stats.push({
   title: 'Other npm packages that depend on this one',
 });
 if (project.stats.users || project.peakUsers) {
-  // The peak shows only when it's above today's count: "Peak 20K · Jun 2026".
+  // The peak shows only when it's above today's count: "Peaked at 20K · Jun 2026".
   const pk = project.peakUsers;
   const now = project.stats.users ?? 0;
   const peakNote = pk && pk.value > now
-    ? `Peak ${formatNumber(pk.value)} · ${new Date(pk.at + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })}`
+    ? `Peaked at ${formatNumber(pk.value)} · ${new Date(pk.at + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })}`
     : undefined;
   const usersIcon: StatIconName = project.retired ? 'past-users' : 'users';
   if (now) stats.push({ label: 'Users', value: formatNumber(now), icon: usersIcon, ...(peakNote ? { note: peakNote } : {}) });
-  else if (pk) stats.push({ label: 'Peak users', value: formatNumber(pk.value), icon: usersIcon, note: peakNote?.replace(/^Peak \S+ · /, '') });
+  else if (pk) stats.push({ label: 'Peak users', value: formatNumber(pk.value), icon: usersIcon, note: peakNote?.replace(/^Peaked at \S+ · /, '') });
 }
 const DOWNLOAD_SOURCE_LABELS: Record<string, string> = {
   github: 'GitHub releases', npm: 'npm', docker: 'Docker Hub', gnome: 'GNOME Extensions',
