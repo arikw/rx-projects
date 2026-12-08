@@ -475,3 +475,18 @@ html.wz-arrive.from-crt .page { animation-delay: 0.25s; }
 @keyframes wz-type { to { clip-path: inset(0 0 0 0); } }
 @keyframes wz-settle { from { transform: scale(1.06); opacity: 0; } to { transform: none; opacity: 1; } }
 @keyframes wz-rise { from { opacity: 0; transform: translateY(28px); } to { opacity: 1; transform: none; } }
+
+/* The gallery's filters as dropdowns (ui.filterStyle): square, in the Share
+   button's look; the open list a square panel with the same offset shadow. */
+.filter-dd {
+  border-radius: 0;
+  font-family: var(--sans);
+  color: var(--navy);
+  box-shadow: 3px 3px 0 var(--paper2);
+}
+.filter-dd.is-set { border-color: var(--navy); }
+.filter-bar--dropdowns .filter-row > .filter-chips {
+  border-radius: 0;
+  box-shadow: 4px 4px 0 var(--paper2);
+}
+.filter-bar--dropdowns .filter-chip { border-radius: 0; }

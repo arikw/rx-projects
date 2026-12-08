@@ -67,6 +67,8 @@ const config: ProjectsConfig = {
     motion: 'always',
     /* No link chips on the cards; links live on each detail page. */
     cardLinks: false,
+    // The gallery's filters as one line of dropdowns (2026-12-08).
+    filterStyle: 'dropdowns',
   },
   sources: {
     ...baseConfig.sources,
