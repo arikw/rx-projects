@@ -290,7 +290,16 @@ const dropdowns = config.ui.filterStyle === 'dropdowns';
     bar.querySelectorAll<HTMLElement>('.filter-row').forEach(setup);
     new MutationObserver(() => bar.querySelectorAll<HTMLElement>('.filter-row').forEach(setup))
       .observe(bar, { childList: true });
-    document.addEventListener('click', () => closeAll());
+    // While a list is open, a click elsewhere only closes it — it doesn't
+    // also open the project card under the pointer.
+    document.addEventListener('click', (e) => {
+      if (!bar.querySelector('.filter-row.is-open')) return;
+      if (!bar.contains(e.target as Node)) {
+        e.preventDefault();
+        e.stopPropagation();
+      }
+      closeAll();
+    }, true);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
   }
 
