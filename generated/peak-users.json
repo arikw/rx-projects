@@ -1,0 +1,121 @@
+{
+  "chrome-stats:agpmfmfpldoabkmhjanenelnnplfcidm": {
+    "users": 1000,
+    "at": "2026-06-05",
+    "platform": "chrome-stats",
+    "url": "https://chrome-stats.com/d/agpmfmfpldoabkmhjanenelnnplfcidm",
+    "title": "Fullscreen Magic"
+  },
+  "chrome-stats:fimgfedafeadlieiabdeeaodndnlbhid": {
+    "users": 20000,
+    "at": "2026-06-05",
+    "platform": "chrome-stats",
+    "url": "https://chrome-stats.com/d/fimgfedafeadlieiabdeeaodndnlbhid",
+    "title": "Extensions Reloader"
+  },
+  "chrome-stats:gleiglfcmildnecmodgoeijleblhobjk": {
+    "users": 1000,
+    "at": "2026-06-04",
+    "platform": "chrome-stats",
+    "url": "https://chrome-stats.com/d/gleiglfcmildnecmodgoeijleblhobjk",
+    "title": "WriteRight"
+  },
+  "chrome-stats:jmjbmlfmmendpkpiggcfpjcpbbpedhha": {
+    "users": 8000,
+    "at": "2026-06-04",
+    "platform": "chrome-stats",
+    "url": "https://chrome-stats.com/d/jmjbmlfmmendpkpiggcfpjcpbbpedhha",
+    "title": "Popper Stopper Pro"
+  },
+  "chrome:agpmfmfpldoabkmhjanenelnnplfcidm": {
+    "users": 2000,
+    "at": "2026-10-22",
+    "platform": "chrome",
+    "url": "https://chromewebstore.google.com/detail/agpmfmfpldoabkmhjanenelnnplfcidm",
+    "title": "Fullscreen Magic"
+  },
+  "chrome:fimgfedafeadlieiabdeeaodndnlbhid": {
+    "users": 20000,
+    "at": "2026-06-03",
+    "platform": "chrome",
+    "url": "https://chromewebstore.google.com/detail/fimgfedafeadlieiabdeeaodndnlbhid",
+    "title": "Extensions Reloader"
+  },
+  "chrome:gleiglfcmildnecmodgoeijleblhobjk": {
+    "users": 1000,
+    "at": "2026-06-03",
+    "platform": "chrome",
+    "url": "https://chromewebstore.google.com/detail/gleiglfcmildnecmodgoeijleblhobjk",
+    "title": "WriteRight"
+  },
+  "chrome:jmjbmlfmmendpkpiggcfpjcpbbpedhha": {
+    "users": 8000,
+    "at": "2026-06-03",
+    "platform": "chrome",
+    "url": "https://chromewebstore.google.com/detail/jmjbmlfmmendpkpiggcfpjcpbbpedhha",
+    "title": "Popper Stopper Pro"
+  },
+  "chrome:nlfgdelijjamoelpmcafdomkbjjkbhhg": {
+    "users": 5,
+    "at": "2026-10-09",
+    "platform": "chrome",
+    "url": "https://chromewebstore.google.com/detail/nlfgdelijjamoelpmcafdomkbjjkbhhg",
+    "title": "Yamina – Auto RTL for Hebrew & Arabic"
+  },
+  "extpose:agpmfmfpldoabkmhjanenelnnplfcidm": {
+    "users": 1000,
+    "at": "2026-06-05",
+    "platform": "extpose",
+    "url": "https://extpose.com/ext/agpmfmfpldoabkmhjanenelnnplfcidm",
+    "title": "Fullscreen Magic"
+  },
+  "extpose:fimgfedafeadlieiabdeeaodndnlbhid": {
+    "users": 20000,
+    "at": "2026-06-05",
+    "platform": "extpose",
+    "url": "https://extpose.com/ext/fimgfedafeadlieiabdeeaodndnlbhid",
+    "title": "Extensions Reloader"
+  },
+  "extpose:gleiglfcmildnecmodgoeijleblhobjk": {
+    "users": 1000,
+    "at": "2026-06-05",
+    "platform": "extpose",
+    "url": "https://extpose.com/ext/gleiglfcmildnecmodgoeijleblhobjk",
+    "title": "WriteRight"
+  },
+  "extpose:jmjbmlfmmendpkpiggcfpjcpbbpedhha": {
+    "users": 8000,
+    "at": "2026-06-05",
+    "platform": "extpose",
+    "url": "https://extpose.com/ext/jmjbmlfmmendpkpiggcfpjcpbbpedhha",
+    "title": "Popper Stopper Pro"
+  },
+  "thunderbird:lossmol": {
+    "users": 28,
+    "at": "2026-12-08",
+    "platform": "thunderbird",
+    "url": "https://addons.thunderbird.net/thunderbird/addon/lossmol/",
+    "title": "Lossmol – The right direction"
+  },
+  "firefox:youtube-auto-replay": {
+    "users": 28614,
+    "at": "2026-12-08",
+    "platform": "firefox",
+    "url": "https://web.archive.org/web/20150426111831/https://addons.mozilla.org/en-US/firefox/addon/youtube-auto-replay-11636/",
+    "title": "YouTube Auto Replay"
+  },
+  "firefox:back-to-google": {
+    "users": 382,
+    "at": "2026-12-08",
+    "platform": "firefox",
+    "url": "https://web.archive.org/web/20160205165208/https://addons.mozilla.org/en-US/firefox/addon/back-to-google/",
+    "title": "Back to Google"
+  },
+  "chrome:poper-blocker": {
+    "users": 250600,
+    "at": "2026-12-08",
+    "platform": "chrome",
+    "url": "https://web.archive.org/web/20141224182724/https://chrome.google.com/webstore/detail/poper-blocker/bkkbcggnhapdmkeljlodobbkopceiche",
+    "title": "Poper Blocker"
+  }
+}
