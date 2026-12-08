@@ -221,6 +221,9 @@ export type Project = {
   tags: string[];
   /** Combined canonical metrics (reconciled + summed). */
   stats: CanonicalStats;
+  /** The highest user count any of its sources has reported, and the day it
+   *  was first seen (see lib/peak-users.ts). */
+  peakUsers?: { value: number; at: string; platform: string };
   language?: string;
   /** Content language code (e.g. 'he'). Undefined when no
    *  representation tagged one — the UI treats this as English. */

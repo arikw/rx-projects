@@ -1,3 +1,4 @@
+import { recordPeakUsers, peakForProject } from './peak-users';
 import { getCollection } from 'astro:content';
 import config from './load-config';
 import type { ConnectorResult, Project, ProfileFact } from '../types/project';
@@ -207,6 +208,14 @@ async function loadOnce(): Promise<Project[]> {
   await maybeCache('manual' as ConnectorKey, collectMediaUrls(manualResults));
 
   const built = buildProjects(all);
+
+  // Remember each source's highest user count (and when), and hand each
+  // project its highest one.
+  const peaks = recordPeakUsers(all);
+  for (const p of built) {
+    const pk = peakForProject(p, peaks);
+    if (pk) p.peakUsers = { value: pk.users, at: pk.at, platform: pk.platform };
+  }
 
   // Apply per-project routeSlug overrides from config.urlSlugs. The map
   // is keyed by project id, value is the slug used in /projects/<slug>/.
