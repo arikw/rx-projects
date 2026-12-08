@@ -1,13 +1,44 @@
 ---
 import { marked } from 'marked';
 
+// The site's intro (meta.siteAbout, Markdown). A `<!-- more -->` marker cuts
+// it: the part before it shows, then a "Read more" button that reveals the
+// rest in place (the rest of that paragraph inline, any later paragraphs
+// below it). Without the marker the whole text shows.
 interface Props {
   markdown: string;
   class?: string;
 }
 const { markdown, class: extraClass } = Astro.props;
-const html = await marked.parse(markdown.trim(), { async: true });
+const MORE = /\s*<!--\s*more\s*-->\s*/i;
+const TOKEN = 'SITEABOUTMORETOKEN';
+const parts = markdown.trim().split(MORE);
+let html = await marked.parse(parts.length > 1 ? `${parts[0]} ${TOKEN} ${parts.slice(1).join(' ')}` : parts[0], { async: true });
+const hasMore = parts.length > 1;
+if (hasMore) {
+  const at = html.indexOf(TOKEN);
+  const before = html.slice(0, at).replace(/\s+$/, '');
+  const after = html.slice(at + TOKEN.length);
+  const end = after.indexOf('</p>');
+  const inline = end >= 0 ? after.slice(0, end) : after;
+  const tail = end >= 0 ? after.slice(end + 4).trim() : '';
+  const button = '<button type="button" class="site-about-more" aria-expanded="false">Read more</button>';
+  html = `${before}<span class="site-about-rest">${inline}</span> ${button}${end >= 0 ? '</p>' : ''}`
+    + (tail ? `<div class="site-about-rest">${tail}</div>` : '');
+}
 ---
-<section class:list={['site-about', extraClass]}>
+<section class:list={['site-about', extraClass, hasMore && 'has-more']}>
   <div class="site-about-body" set:html={html} />
 </section>
+
+{hasMore && (
+  <script>
+    document.querySelectorAll<HTMLElement>('.site-about.has-more').forEach((box) => {
+      const btn = box.querySelector<HTMLButtonElement>('.site-about-more');
+      btn?.addEventListener('click', () => {
+        box.classList.add('is-open');
+        btn.setAttribute('aria-expanded', 'true');
+      });
+    });
+  </script>
+)}

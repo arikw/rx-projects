@@ -273,7 +273,9 @@ export type ProjectsConfig = {
     siteDescription: string;
     /** Short kicker shown above the hero. */
     siteTagline?: string;
-    /** Longer site introduction rendered between hero and featured row. Markdown. */
+    /** The site's introduction, under the main page's title. Markdown. A
+     *  `<!-- more -->` marker cuts it: what follows waits behind a
+     *  "Read more" button. */
     siteAbout?: string;
     /** Default social-share image (og:image / twitter:image) used on
      *  pages that don't surface their own art — the homepage and any

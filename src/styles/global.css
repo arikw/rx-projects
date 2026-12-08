@@ -2197,7 +2197,21 @@ a.filter-chip {
 }
 
 /* Under the main page's title: left-aligned with it, close under it. */
-.site-about--hero { margin: 0 0 32px; max-width: 72ch; }
+.site-about--hero { margin: 0 0 32px; max-width: 100ch; }
+/* <!-- more --> in the intro (SiteAbout.astro): the rest waits for Read more. */
+.site-about.has-more:not(.is-open) .site-about-rest { display: none; }
+.site-about.is-open .site-about-more { display: none; }
+.site-about-more {
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.site-about-more:hover { text-decoration-thickness: 2px; }
 .hero-title:has(+ .site-about--hero) { margin-bottom: 14px; }
 
 .site-about-body p {
