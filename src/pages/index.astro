@@ -4,7 +4,6 @@ import Hero from '../components/Hero.astro';
 import ProfilePresence from '../components/ProfilePresence.astro';
 import ReviewCarousel from '../components/ReviewCarousel.astro';
 import ProjectGrid from '../components/ProjectGrid.astro';
-import SiteAbout from '../components/SiteAbout.astro';
 import AuthorBio from '../components/AuthorBio.astro';
 import config from '../lib/load-config';
 import { loadProjects, getProfiles, getSnapshot } from '../lib/load-projects';
@@ -149,14 +148,6 @@ const dashboardState = {
         <span>Profile Statistics</span>
       </div>
       <ProfilePresence profiles={profiles} />
-    </div>
-  )}
-  {config.meta.siteAbout && (
-    <div class="section-group">
-      <div class="section-divider section-divider--labeled" role="separator">
-        <span>Intro</span>
-      </div>
-      <SiteAbout markdown={config.meta.siteAbout} />
     </div>
   )}
   <p class="visit-summary" hidden></p>

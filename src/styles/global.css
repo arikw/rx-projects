@@ -2196,6 +2196,10 @@ a.filter-chip {
   line-height: 1.7;
 }
 
+/* Under the main page's title: left-aligned with it, close under it. */
+.site-about--hero { margin: 0 0 32px; max-width: 72ch; }
+.hero-title:has(+ .site-about--hero) { margin-bottom: 14px; }
+
 .site-about-body p {
   margin: 0 0 1em;
   /* Soften the gappiest cases — let the browser hyphenate so it

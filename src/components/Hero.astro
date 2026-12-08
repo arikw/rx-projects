@@ -1,4 +1,5 @@
 ---
+import SiteAbout from './SiteAbout.astro';
 import Stat from './Stat.astro';
 import { formatStat, type HeroStats } from '../lib/aggregate-stats';
 import { sourceLabel } from '../lib/source-label';
@@ -46,6 +47,9 @@ const projectsInfo =
     </p>
   )}
   <h1 class="hero-title">{config.meta.siteTitle}</h1>
+  {/* The site's intro (meta.siteAbout) is the title's lede: what this is
+      and how it came about, before the numbers. */}
+  {config.meta.siteAbout && <SiteAbout markdown={config.meta.siteAbout} class="site-about--hero" />}
   <div class="section-group">
     <div class="section-divider section-divider--labeled" role="separator">
       <span>Project Statistics</span>

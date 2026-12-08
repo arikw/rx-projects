@@ -3,10 +3,11 @@ import { marked } from 'marked';
 
 interface Props {
   markdown: string;
+  class?: string;
 }
-const { markdown } = Astro.props;
+const { markdown, class: extraClass } = Astro.props;
 const html = await marked.parse(markdown.trim(), { async: true });
 ---
-<section class="site-about">
+<section class:list={['site-about', extraClass]}>
   <div class="site-about-body" set:html={html} />
 </section>
