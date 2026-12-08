@@ -27,7 +27,7 @@ const config: ProjectsConfig = {
     backgroundColor: '#111512',
     siteDescription: "RX (Arik's) Projects — My dev projects, packages, and tooling",
     siteTagline: "Things I've built — with the live numbers",
-    siteAbout: `Hi, I'm Arik. These are projects I've built, mostly on my own, out of needs and ideas I had. I've been a developer for many years, and as much as I love programming, I love creating even more — yet the code always stood between me and what I wanted to make. Lately, AI changed that: ideas now turn into shipped projects far faster than they ever did.`,
+    siteAbout: `Hi, I'm Arik. These are projects I've built, mostly on my own, out of needs and ideas I had. <!-- more -->I've been a developer for many years, and as much as I love programming, I love creating even more — yet the code always stood between me and what I wanted to make. Lately, AI changed that: ideas now turn into shipped projects far faster than they ever did.`,
     defaultLanguage: 'en',
     // scrubEmails stays at its default `true`. Replace each scrubbed
     // email with the on-site contact page URL — the scrub helper
