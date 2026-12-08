@@ -1330,12 +1330,12 @@ function projectGroups(p: Project): string[] {
   }
   .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
   .stat-row dt { margin: 0; color: var(--muted); font-size: 0.85rem; }
-  /* The same icons as the card's number row, so the box reads as its legend. */
-  .stat-label { display: inline-flex; align-items: center; gap: 0.45em; }
-  .stat-label :global(.stat-icon) { width: 1.05em; height: 1.05em; flex: none; }
-  /* Under the label's text, past its icon: the icon and the gap are sized
-     in the label's em, so they're measured here from the note's own size. */
-  .stat-row dt .stat-note { padding-inline-start: calc((1.05em + 0.45em) * 0.85 / 0.72); }
+  /* The same icons as the card's number row, so the box reads as its legend.
+     Two columns: the icon, then the label with its note under it. */
+  .stat-row dt { display: grid; grid-template-columns: auto 1fr; column-gap: 0.45em; align-items: center; }
+  .stat-label { display: contents; }
+  .stat-label :global(.stat-icon) { width: 1.05em; height: 1.05em; grid-column: 1; }
+  .stat-row dt .stat-note { grid-column: 2; }
   .stat-row dd { margin: 0; font-weight: 600; }
 
   .source-chips {
