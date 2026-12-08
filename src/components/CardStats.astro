@@ -10,8 +10,10 @@ interface Props {
   /** 'inline' adds the release year to the row (the card's year-in-stats layout). */
   yearStyle?: 'kicker' | 'inline';
   class?: string;
+  /** No per-number tooltips (the row sits inside a link that explains it). */
+  plain?: boolean;
 }
-const { project: p, yearStyle = 'kicker', class: extraClass } = Astro.props;
+const { project: p, yearStyle = 'kicker', class: extraClass, plain = false } = Astro.props;
 
 const lastYearSource = p.retiredAt ?? p.updatedAt;
 const lastYear = lastYearSource ? new Date(lastYearSource).getUTCFullYear() : undefined;
@@ -78,7 +80,7 @@ if (p.year && yearStyle === 'inline')
   {stats.length > 0 && (
     <p class:list={['card-stats', extraClass]}>
       {stats.map((s) => (
-        <span class="card-stat" data-tooltip={s.title}>
+        <span class="card-stat" data-tooltip={plain ? undefined : s.title}>
           {s.icon === 'star' && (
             <svg class="stat-icon" viewBox="0 0 24 24" aria-hidden="true">
               <path fill="currentColor" d="M12 17.27 18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
