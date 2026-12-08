@@ -2212,6 +2212,12 @@ a.filter-chip {
   cursor: pointer;
 }
 .site-about-more:hover { text-decoration-thickness: 2px; }
+/* Wide screens have the room: the whole intro, no Read more. */
+@media (min-width: 881px) {
+  .site-about.has-more:not(.is-open) span.site-about-rest { display: inline; }
+  .site-about.has-more:not(.is-open) div.site-about-rest { display: block; }
+  .site-about-more { display: none; }
+}
 /* A down chevron: the text opens here, not on another page. */
 .site-about-more svg { width: 1em; height: 1em; margin-left: 2px; vertical-align: -0.15em; }
 .hero-title:has(+ .site-about--hero) { margin-bottom: 14px; }
