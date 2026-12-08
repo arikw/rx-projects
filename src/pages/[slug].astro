@@ -1333,7 +1333,9 @@ function projectGroups(p: Project): string[] {
   /* The same icons as the card's number row, so the box reads as its legend. */
   .stat-label { display: inline-flex; align-items: center; gap: 0.45em; }
   .stat-label :global(.stat-icon) { width: 1.05em; height: 1.05em; flex: none; }
-  .stat-row dt .stat-note { padding-left: calc(1.05em + 0.45em); }
+  /* Under the label's text, past its icon: the icon and the gap are sized
+     in the label's em, so they're measured here from the note's own size. */
+  .stat-row dt .stat-note { padding-inline-start: calc((1.05em + 0.45em) * 0.85 / 0.72); }
   .stat-row dd { margin: 0; font-weight: 600; }
 
   .source-chips {
