@@ -1221,7 +1221,10 @@ function projectGroups(p: Project): string[] {
   .hero-chips-mobile { display: none; margin-top: 0.7rem; }
   .hero-stats-mobile { display: none; }
   .hero-stats-mobile :global(.card-stats) { margin: 0; padding: 0; flex: 1; }
+  .hero-stats-mobile :global(.card-stats) { column-gap: 16px; }
   .hero-stats-mobile :global(.card-stat) { cursor: inherit; }
+  /* Spacing instead of dots: a wrapped line would start with a dot. */
+  .hero-stats-mobile :global(.card-stat::before) { display: none; }
   .hero-stats-go { width: 18px; height: 18px; flex: none; }
   #stats { scroll-margin-top: 1rem; }
   .hero-chips-mobile :global(.card-sources) { justify-content: flex-start; }
