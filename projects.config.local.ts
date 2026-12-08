@@ -72,7 +72,7 @@ const config: ProjectsConfig = {
     ...baseConfig.sources,
     // ~20–40 downloads a month reach every package here even unused (bots,
     // mirrors): taken off each monthly count (2026-12-08).
-    npm: { ...baseConfig.sources.npm, monthlyNoise: 30 },
+    npm: { ...baseConfig.sources.npm, monthlyNoise: 24 },
     github: {
       ...baseConfig.sources.github,
       // Forks that are apps of their own (released as APKs on their Releases).
