@@ -27,7 +27,7 @@ const config: ProjectsConfig = {
     backgroundColor: '#111512',
     siteDescription: "RX (Arik's) Projects — My dev projects, packages, and tooling",
     siteTagline: "Things I've built — with the live numbers",
-    siteAbout: `Almost everything below started the same way: I went looking for something, couldn't find it, and built it myself. Most are solo from first commit to last; a smaller group are ones where I came in as a meaningful contributor and shaped where they went. Scratching that itch is still what keeps me shipping — and if you spot something worth a comment, send it my way.`,
+    siteAbout: `Most of these began the same way: something I needed and couldn't find — a missing tool, a small daily annoyance, an idea nobody had built yet — so I built it myself. Usually solo, from first commit to last.`,
     defaultLanguage: 'en',
     // scrubEmails stays at its default `true`. Replace each scrubbed
     // email with the on-site contact page URL — the scrub helper

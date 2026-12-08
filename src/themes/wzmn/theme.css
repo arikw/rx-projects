@@ -249,6 +249,8 @@ body { font-feature-settings: normal; }
 
 /* More room between the page heading and the first section label. */
 .hero-title { margin-bottom: 44px; }
+.hero-title:has(+ .site-about--hero) { margin-bottom: 16px; }
+.site-about--hero { margin-bottom: 44px; }
 
 /* Share (share.ts): on the line above the heading, at its right; on phones
    full width, near the end of the main page or under a project's top. */
