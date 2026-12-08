@@ -15,6 +15,7 @@ import { Marked } from 'marked';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import CardSources from '../components/CardSources.astro';
+import CardStats from '../components/CardStats.astro';
 import { loadProjects } from '../lib/load-projects';
 import { getReadmeCacheState, hasCachedReadme, readmeSlugFromSourceUrl, getReadmeMeta } from '../lib/readme-cache';
 import { sanitizeMarkdownHtml } from '../lib/sanitize-md-html';
@@ -634,6 +635,14 @@ function projectGroups(p: Project): string[] {
         <div class="hero-chips-mobile" aria-label="Sources">
           <CardSources project={project} layout="footer" />
         </div>
+        {/* Phones: the card's number row, and a jump to the full Stats box,
+            which there sits below the whole README. */}
+        {stats.length > 0 && (
+          <div class="hero-stats-mobile">
+            <CardStats project={project} yearStyle="inline" />
+            <a class="hero-stats-more" href="#stats">All stats<span aria-hidden="true"> ↓</span></a>
+          </div>
+        )}
         {obtainium && (
           <div class="install-cta">
             <a class="obtainium-button" href={obtainium.install} target="_blank" rel="noopener">
@@ -818,7 +827,7 @@ function projectGroups(p: Project): string[] {
 
       <aside class="side-col">
         {stats.length > 0 && (
-          <section class="side-card">
+          <section class="side-card" id="stats">
             <h2>Stats</h2>
             <dl class="stats-list">
               {stats.map((s) => (
@@ -1210,9 +1219,20 @@ function projectGroups(p: Project): string[] {
      sidebar's chip card instead. Breakpoint matches .content-grid
      collapse (880px). */
   .hero-chips-mobile { display: none; margin-top: 0.7rem; }
+  .hero-stats-mobile { display: none; }
+  .hero-stats-mobile :global(.card-stats) { margin: 0; padding: 0; }
+  .hero-stats-more { font-size: 0.85rem; white-space: nowrap; }
+  #stats { scroll-margin-top: 1rem; }
   .hero-chips-mobile :global(.card-sources) { justify-content: flex-start; }
   @media (max-width: 880px) {
     .hero-chips-mobile { display: block; }
+    .hero-stats-mobile {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 14px;
+      margin-top: 0.8rem;
+    }
   }
 
   /* ─── Sidebar ───────────────────────────────────────────────── */

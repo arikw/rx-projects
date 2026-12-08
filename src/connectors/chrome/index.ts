@@ -1,3 +1,4 @@
+import { readSnapshot } from '../../lib/snapshot-store';
 import type { Connector } from '../types';
 import type { ConnectorResult } from '../../types/project';
 import { defineConnector, type UrlIdExtractor } from '../_define';
@@ -170,6 +171,27 @@ export const fetchChromeProjects: Connector = async (config, options) => {
 
   const results = await Promise.all(ids.map((id) => scrapeOne(id)));
   const valid = results.filter((r): r is ChromeExtension => r !== null);
+
+  // The store sometimes serves a listing without its "N users" line or its
+  // rating (seen several nights in a row from GitHub's runners on a small
+  // extension that has users). A missing number is not a zero: keep the last
+  // known one from the snapshot, so the count doesn't flicker to nothing.
+  const prevStats = new Map<string, { users?: number; rating?: { average: number; count: number } }>();
+  for (const r of readSnapshot().connectors.chrome?.results ?? []) {
+    if (r.origin?.id) prevStats.set(r.origin.id, (r.origin.stats ?? {}) as never);
+  }
+  for (const ext of valid) {
+    const prev = prevStats.get(ext.id);
+    if (!prev) continue;
+    if (ext.users == null && prev.users != null) {
+      console.warn(`[chrome] ${ext.id}: no user count on the listing — keeping the last known ${prev.users}`);
+      ext.users = prev.users;
+    }
+    if ((ext.rating == null || ext.ratingCount == null) && prev.rating) {
+      ext.rating = prev.rating.average;
+      ext.ratingCount = prev.rating.count;
+    }
+  }
 
   return valid.map<ConnectorResult>((ext) => ({
     // Chrome Web Store is the origin (it hosts the extension).
