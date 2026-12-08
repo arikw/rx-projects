@@ -205,6 +205,24 @@ body { font-feature-settings: normal; }
 .stat-label { font-weight: 600; }
 
 .profile-chip { border-radius: 0; }
+/* The secondary numbers (stars, followers, badges) on the name's line, at
+   its right end, so the card is two lines tall instead of three. */
+.profile-chip-body {
+  flex: 1;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  grid-template-areas: "label details" "headline headline";
+  column-gap: 16px;
+  align-items: center;
+}
+.profile-chip-label { grid-area: label; }
+.profile-chip-details { grid-area: details; justify-self: end; }
+.profile-chip-headline { grid-area: headline; }
+
+/* Section headings on the left, like "Projects gallery": the label, then a
+   rule to the end of the line (not centred between two rules). */
+.section-divider--labeled { max-width: none; }
+.section-divider--labeled::before { display: none; }
 .profile-chip-headline-value { font: 400 30px/1 var(--dos); color: var(--navy); }
 
 /* Filters: square chips; the chosen one in inverse video. */
