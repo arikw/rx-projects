@@ -346,7 +346,7 @@ body.changes-hidden .wz-eye .n { background: var(--muted); }
    the offset shadow — instead of pale chips that sink into the page. Below
    them, the card's number row and a small All stats button down to the full
    Stats box. */
-.detail .hero-chips-mobile .card-sources { gap: 10px; }
+.detail .hero-chips-mobile .card-sources { gap: 8px; }
 .detail .hero-chips-mobile .card-source {
   font: 500 14px/1 var(--sans);
   letter-spacing: 0;
@@ -355,7 +355,7 @@ body.changes-hidden .wz-eye .n { background: var(--muted); }
   background: var(--card-bg);
   border: 1px solid var(--border);
   box-shadow: 3px 3px 0 var(--paper2);
-  padding: 9px 12px;
+  padding: 8px 9px;
 }
 .detail .hero-chips-mobile a.card-source:hover,
 .detail .hero-chips-mobile a.card-source:focus-visible {

@@ -2,9 +2,9 @@
 // theme, so this one is added to the page when it opens:
 //  - wider than a phone: on the line above the heading, at its right
 //    (the main page's eyebrow line, a project page's "Back to projects");
-//  - phones: full width, near the end of the main page (before "About the
-//    author", so it doesn't read as sharing the statistics), or under a
-//    project page's top section.
+//  - phones: on the main page full width, near its end (before "About the
+//    author", so it doesn't read as sharing the statistics); on a project
+//    page it stays small on the "Back to projects" line.
 // It moves when the window crosses the phone width. On click: the system
 // share sheet where there is one (phones), otherwise the link is copied
 // and the button says "Copied" for a moment.
@@ -79,7 +79,8 @@ export function addShareButton() {
   }
 
   // Where it goes on a phone.
-  const phoneSpot = main ? document.querySelector('.author-bio') : document.querySelector('.detail .hero');
+  // A project page keeps it small on the Back line (its header is short).
+  const phoneSpot = main ? document.querySelector('.author-bio') : null;
   const mq = window.matchMedia(PHONE);
   const place = () => {
     if (mq.matches && phoneSpot) {
