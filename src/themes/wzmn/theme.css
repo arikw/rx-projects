@@ -509,6 +509,7 @@ html.wz-arrive.from-crt .page { animation-delay: 0.25s; }
   box-shadow: 3px 3px 0 var(--paper2);
 }
 .filter-dd.is-set { border-color: var(--navy); }
+.filter-dd { padding-top: 4px; padding-bottom: 4px; }
 .filter-bar--dropdowns .filter-row > .filter-chips {
   border-radius: 0;
   box-shadow: 4px 4px 0 var(--paper2);
