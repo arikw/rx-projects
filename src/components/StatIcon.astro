@@ -1,9 +1,7 @@
 ---
 // The stat icons, one per kind of number: the project cards' number row, a
 // project page's header row and its Stats box all draw them from here.
-export type StatIconName =
-  | 'star' | 'download' | 'users' | 'past-users' | 'calendar' | 'dependents' | 'forks'
-  | 'rating' | 'language';
+export type StatIconName = 'star' | 'download' | 'users' | 'past-users' | 'calendar' | 'dependents' | 'forks' | 'rating' | 'language';
 interface Props { name: StatIconName }
 const { name } = Astro.props;
 ---
