@@ -206,18 +206,20 @@ body { font-feature-settings: normal; }
 
 .profile-chip { border-radius: 0; }
 /* The secondary numbers (stars, followers, badges) on the name's line, at
-   its right end, so the card is two lines tall instead of three. */
+   its right end, so the card is two lines tall instead of three. The name
+   never breaks; when the numbers don't fit beside it (a narrow card, or
+   change badges added), they drop to their own line under it. */
 .profile-chip-body {
   flex: 1;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-areas: "label details" "headline headline";
-  column-gap: 16px;
+  flex-direction: row;
+  flex-wrap: wrap;
   align-items: center;
+  column-gap: 12px;
 }
-.profile-chip-label { grid-area: label; }
-.profile-chip-details { grid-area: details; justify-self: end; }
-.profile-chip-headline { grid-area: headline; }
+.profile-chip-label { white-space: nowrap; }
+.profile-chip-details { margin-left: auto; }
+.profile-chip-headline { order: 1; flex-basis: 100%; }
+.profile-chip-detail + .profile-chip-detail::before { margin: 0 5px; }
 
 /* Section headings on the left, like "Projects gallery": the label, then a
    rule to the end of the line (not centred between two rules). */
