@@ -16,6 +16,7 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import CardSources from '../components/CardSources.astro';
 import CardStats from '../components/CardStats.astro';
+import StatIcon, { type StatIconName } from '../components/StatIcon.astro';
 import { loadProjects } from '../lib/load-projects';
 import { getReadmeCacheState, hasCachedReadme, readmeSlugFromSourceUrl, getReadmeMeta } from '../lib/readme-cache';
 import { sanitizeMarkdownHtml } from '../lib/sanitize-md-html';
@@ -332,7 +333,7 @@ const pageImage = project.banner ?? project.screenshots?.[0] ?? project.icon;
 const pageImageAlt = displayTitle;
 
 // Stats picked for the sidebar — only show ones with real values.
-type StatChip = { label: string; value: string; title?: string; note?: string };
+type StatChip = { label: string; value: string; title?: string; note?: string; icon?: StatIconName };
 function formatNumber(n: number): string {
   if (n >= 1000000) {
     const v = (n / 1000000).toFixed(n >= 10000000 ? 0 : 1);
@@ -364,11 +365,12 @@ const obtainium =
       }
     : null;
 const stats: StatChip[] = [];
-if (project.stats.stars) stats.push({ label: '★ Stars', value: formatNumber(project.stats.stars) });
-if (project.stats.forks) stats.push({ label: 'Forks', value: formatNumber(project.stats.forks) });
+if (project.stats.stars) stats.push({ label: 'Stars', value: formatNumber(project.stats.stars), icon: 'star' });
+if (project.stats.forks) stats.push({ label: 'Forks', value: formatNumber(project.stats.forks), icon: 'forks' });
 if (project.stats.dependents) stats.push({
   label: 'Dependents',
   value: formatNumber(project.stats.dependents),
+  icon: 'dependents',
   title: 'Other npm packages that depend on this one',
 });
 if (project.stats.users || project.peakUsers) {
@@ -378,8 +380,9 @@ if (project.stats.users || project.peakUsers) {
   const peakNote = pk && pk.value > now
     ? `Peak ${formatNumber(pk.value)} · ${new Date(pk.at + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' })}`
     : undefined;
-  if (now) stats.push({ label: 'Users', value: formatNumber(now), ...(peakNote ? { note: peakNote } : {}) });
-  else if (pk) stats.push({ label: 'Peak users', value: formatNumber(pk.value), note: peakNote?.replace(/^Peak \S+ · /, '') });
+  const usersIcon: StatIconName = project.retired ? 'past-users' : 'users';
+  if (now) stats.push({ label: 'Users', value: formatNumber(now), icon: usersIcon, ...(peakNote ? { note: peakNote } : {}) });
+  else if (pk) stats.push({ label: 'Peak users', value: formatNumber(pk.value), icon: usersIcon, note: peakNote?.replace(/^Peak \S+ · /, '') });
 }
 const DOWNLOAD_SOURCE_LABELS: Record<string, string> = {
   github: 'GitHub releases', npm: 'npm', docker: 'Docker Hub', gnome: 'GNOME Extensions',
@@ -390,11 +393,13 @@ if (project.stats.downloads) {
   stats.push({
     label: 'Downloads',
     value: formatNumber(project.stats.downloads),
+    icon: 'download',
     ...(from.length ? { note: `from ${from.join(' + ')}` } : {}),
   });
 }
 if (project.stats.rating) stats.push({
   label: 'Rating',
+  icon: 'rating',
   value: `${formatRating(project.stats.rating.average)} / 5`,
   title: `${project.stats.rating.count.toLocaleString()} reviews`,
 });
@@ -415,14 +420,14 @@ if (project.year) {
     ? new Date(lastYearSource).getUTCFullYear()
     : undefined;
   if (!project.retired) {
-    stats.push({ label: 'Released', value: String(project.year) });
+    stats.push({ label: 'Released', value: String(project.year), icon: 'calendar' });
   } else if (lastYear && lastYear > project.year) {
-    stats.push({ label: 'Period', value: `${project.year}–${lastYear}` });
+    stats.push({ label: 'Period', value: `${project.year}–${lastYear}`, icon: 'calendar' });
   } else {
-    stats.push({ label: 'Period', value: String(project.year) });
+    stats.push({ label: 'Period', value: String(project.year), icon: 'calendar' });
   }
 }
-if (project.language) stats.push({ label: 'Language', value: project.language });
+if (project.language) stats.push({ label: 'Language', value: project.language, icon: 'language' });
 
 // Source-platform chips: build from sources[] + sourceUrls map.
 // `sourceUrls` is keyed by source-GROUP (e.g. `android` covers
@@ -856,7 +861,10 @@ function projectGroups(p: Project): string[] {
             <dl class="stats-list">
               {stats.map((s) => (
                 <div class="stat-row" title={s.title}>
-                  <dt>{s.label}{s.note && <span class="stat-note">{s.note}</span>}</dt>
+                  <dt>
+                    <span class="stat-label">{s.icon && <StatIcon name={s.icon} />}{s.label}</span>
+                    {s.note && <span class="stat-note">{s.note}</span>}
+                  </dt>
                   <dd>{s.value}</dd>
                 </div>
               ))}
@@ -1322,6 +1330,10 @@ function projectGroups(p: Project): string[] {
   }
   .stat-row:last-child { border-bottom: none; padding-bottom: 0; }
   .stat-row dt { margin: 0; color: var(--muted); font-size: 0.85rem; }
+  /* The same icons as the card's number row, so the box reads as its legend. */
+  .stat-label { display: inline-flex; align-items: center; gap: 0.45em; }
+  .stat-label :global(.stat-icon) { width: 1.05em; height: 1.05em; flex: none; }
+  .stat-row dt .stat-note { padding-left: calc(1.05em + 0.45em); }
   .stat-row dd { margin: 0; font-weight: 600; }
 
   .source-chips {
