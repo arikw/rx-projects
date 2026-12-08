@@ -279,8 +279,9 @@ const dropdowns = config.ui.filterStyle === 'dropdowns';
         row.classList.remove('align-end');
         if (open && chips.getBoundingClientRect().right > document.documentElement.clientWidth - 8) row.classList.add('align-end');
       });
+      // No stopPropagation here: the Changes row (ProjectGrid) handles its
+      // chips with one listener on the row itself, above this list.
       chips.addEventListener('click', (e) => {
-        e.stopPropagation();
         const chip = (e.target as HTMLElement).closest('.filter-chip');
         // One pick closes the list; Changes takes several picks.
         if (chip && !multi && !chip.matches('[data-tag-toggle]')) setTimeout(() => closeAll(), 0);
@@ -292,13 +293,18 @@ const dropdowns = config.ui.filterStyle === 'dropdowns';
       .observe(bar, { childList: true });
     // While a list is open, a click elsewhere only closes it — it doesn't
     // also open the project card under the pointer.
+    // A click inside the open list or on a filter's button is left to their
+    // own handlers (Changes stays open for several picks).
     document.addEventListener('click', (e) => {
       if (!bar.querySelector('.filter-row.is-open')) return;
-      if (!bar.contains(e.target as Node)) {
+      const t = e.target as Element;
+      if (!bar.contains(t)) {
         e.preventDefault();
         e.stopPropagation();
+        closeAll();
+      } else if (!t.closest('.filter-row.is-open > .filter-chips, .filter-dd')) {
+        closeAll();
       }
-      closeAll();
     }, true);
     document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeAll(); });
   }
