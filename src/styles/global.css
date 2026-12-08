@@ -1939,6 +1939,16 @@ a.filter-chip {
 .section-reset svg {
   display: block;
 }
+/* The heading line never wraps: the label, Reset and the count stay on one
+   line each, and the rule between them takes what's left (down to nothing).
+   On narrow screens Reset drops its second word to fit. */
+.section-label,
+.section-reset,
+.section-count { white-space: nowrap; flex: none; }
+.section-rule { min-width: 0; }
+@media (max-width: 480px) {
+  .section-reset-more { display: none; }
+}
 .section-reset:hover,
 .section-reset:focus-visible {
   outline: none;
