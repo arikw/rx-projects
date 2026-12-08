@@ -216,8 +216,9 @@ body { font-feature-settings: normal; }
   align-items: center;
   column-gap: 12px;
 }
-.profile-chip-label { white-space: nowrap; }
-.profile-chip-details { margin-left: auto; }
+/* The name takes the line's free space: the numbers beside it end up at
+   the right; dropped to their own line, they start at the left. */
+.profile-chip-label { white-space: nowrap; flex: 1 0 auto; }
 .profile-chip-headline { order: 1; flex-basis: 100%; }
 .profile-chip-detail + .profile-chip-detail::before { margin: 0 5px; }
 
@@ -246,6 +247,57 @@ body { font-feature-settings: normal; }
 .show-more,
 .carousel-arrow,
 .author-bio { border-radius: 0; }
+
+/* Show more: the Share button's look (paper face, navy text, offset
+   shadow; navy when pointed at). */
+.show-more {
+  background: var(--card-bg);
+  color: var(--navy);
+  border: 1px solid var(--border);
+  box-shadow: 3px 3px 0 var(--paper2);
+  font: 500 14px/1 var(--sans);
+  padding: 11px 18px;
+}
+.show-more:hover,
+.show-more:focus-visible {
+  background: var(--navy);
+  color: var(--on-accent);
+  border-color: var(--navy);
+  box-shadow: 3px 3px 0 var(--blue);
+}
+
+/* Reviews: the full width of the page, under its heading like the other
+   sections, with the cards' offset shadow; the arrows are the Share
+   button's square at the right end of the dots row (as in a project
+   page's gallery), not floating beside the card. */
+.review-carousel,
+.review-carousel { max-width: none; margin: 0; }
+.review-slide { box-shadow: var(--card-shadow); }
+.review-dots { justify-content: flex-start; min-height: 36px; align-items: center; margin-top: 14px; padding-left: 2px; }
+.review-carousel .review-arrow {
+  top: auto;
+  bottom: 0;
+  transform: none;
+  width: 36px;
+  height: 36px;
+  color: var(--navy);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: 3px 3px 0 var(--paper2);
+  backdrop-filter: none;
+}
+.review-carousel .review-arrow svg { width: 16px; height: 16px; }
+.review-carousel .review-arrow:hover,
+.review-carousel .review-arrow:focus-visible {
+  background: var(--navy);
+  color: var(--on-accent);
+  border-color: var(--navy);
+  box-shadow: 3px 3px 0 var(--blue);
+  transform: none;
+  outline: none;
+}
+.review-carousel .review-arrow-prev { left: auto; right: 44px; }
+.review-carousel .review-arrow-next { right: 0; }
 
 @media (max-width: 620px) {
   .hero-stats .stat { flex-basis: 140px; padding: 18px 16px; }
