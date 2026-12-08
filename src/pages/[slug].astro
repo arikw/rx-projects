@@ -15,11 +15,12 @@ import { Marked } from 'marked';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProjectCard from '../components/ProjectCard.astro';
 import CardSources from '../components/CardSources.astro';
+import CardStats from '../components/CardStats.astro';
 import { loadProjects } from '../lib/load-projects';
 import { getReadmeCacheState, hasCachedReadme, readmeSlugFromSourceUrl, getReadmeMeta } from '../lib/readme-cache';
 import { sanitizeMarkdownHtml } from '../lib/sanitize-md-html';
 import { pickCarouselReviews } from '../lib/pick-reviews';
-import { formatRating, formatStat } from '../lib/aggregate-stats';
+import { formatRating } from '../lib/aggregate-stats';
 import { sourceIconPath } from '../lib/source-icons';
 import { readmeGalleryImages, dropOpeningBanner } from '../lib/readme-gallery';
 import { hasApkRelease } from '../lib/apk-release';
@@ -363,8 +364,6 @@ const obtainium =
       }
     : null;
 const stats: StatChip[] = [];
-// Phones: the header's tiles — the most telling numbers, at most four.
-const heroTiles: Array<{ value: string; label: string }> = [];
 if (project.stats.stars) stats.push({ label: '★ Stars', value: formatNumber(project.stats.stars) });
 if (project.stats.forks) stats.push({ label: 'Forks', value: formatNumber(project.stats.forks) });
 if (project.stats.dependents) stats.push({
@@ -424,19 +423,6 @@ if (project.year) {
   }
 }
 if (project.language) stats.push({ label: 'Language', value: project.language });
-{
-  const st = project.stats;
-  const tile = (n: number | undefined, label: string) => { if (n && n > 0) heroTiles.push({ value: formatStat(n), label }); };
-  tile(st.users, project.retired ? 'Past users' : 'Users');
-  tile((st.downloads ?? 0) + (st.installs?.value ?? 0), 'Downloads');
-  tile(st.stars, 'Stars');
-  if (st.rating) heroTiles.push({ value: `${formatRating(st.rating.average)}★`, label: 'Rating' });
-  tile(st.dependents, 'Dependents');
-  tile(st.forks, 'Forks');
-  heroTiles.splice(3);
-  const yearStat = stats.find((x) => x.label === 'Released' || x.label === 'Period');
-  if (yearStat) heroTiles.push({ value: yearStat.value, label: yearStat.label });
-}
 
 // Source-platform chips: build from sources[] + sourceUrls map.
 // `sourceUrls` is keyed by source-GROUP (e.g. `android` covers
@@ -670,6 +656,17 @@ function projectGroups(p: Project): string[] {
         <div class="hero-chips-mobile" aria-label="Sources">
           <CardSources project={project} layout="footer" icons />
         </div>
+        {/* Phones: the card's own number row, and a button down to the full
+            Stats box, which there sits below the whole README. */}
+        {stats.length > 0 && (
+          <div class="hero-stats-mobile">
+            <CardStats project={project} yearStyle="inline" plain />
+            <a class="hero-stats-more" href="#stats" data-smooth-scroll>
+              All stats
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </div>
+        )}
         {obtainium && (
           <div class="install-cta">
             <a class="obtainium-button" href={obtainium.install} target="_blank" rel="noopener">
@@ -686,19 +683,6 @@ function projectGroups(p: Project): string[] {
           </div>
         )}
       </div>
-      {/* Phones: tiles of the main numbers, across the page under the
-          header; each leads to the full Stats box, which there sits
-          below the whole README. */}
-      {heroTiles.length > 0 && (
-        <nav class="hero-stats-mobile" aria-label="Stats">
-          {heroTiles.map((t) => (
-            <a class="hero-tile" href="#stats">
-              <span class="hero-tile-value">{t.value}</span>
-              <span class="hero-tile-label">{t.label}</span>
-            </a>
-          ))}
-        </nav>
-      )}
     </header>
 
     <div class="content-grid">
@@ -1268,33 +1252,32 @@ function projectGroups(p: Project): string[] {
   .stat-note { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
   .source-chip-icon, .hero-chips-mobile :global(.card-source-icon--brand) { width: 1.05em; height: 1.05em; flex: none; vertical-align: -0.15em; }
   .source-chip-icon { margin-right: 0.35em; }
-  .hero-tile {
-    flex: 1 1 0;
-    min-width: 0;
-    display: flex;
-    flex-direction: column;
+  .hero-stats-mobile :global(.card-stats) { margin: 0; padding: 0; opacity: 1; }
+  .hero-stats-mobile :global(.card-stat) { cursor: inherit; }
+  .hero-stats-more {
+    display: inline-flex;
     align-items: center;
-    gap: 2px;
-    padding: 8px 4px 7px;
+    gap: 4px;
+    padding: 4px 8px 4px 10px;
     border: 1px solid var(--border);
-    border-radius: 8px;
+    border-radius: 6px;
     background: var(--card-bg);
     color: var(--fg);
+    font-size: 0.8rem;
     text-decoration: none;
+    white-space: nowrap;
   }
-  .hero-tile-value { font-size: 1.15rem; font-weight: 700; line-height: 1.1; font-feature-settings: 'tnum'; white-space: nowrap; }
-  .hero-tile-label { font-size: 0.62rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); white-space: nowrap; }
+  .hero-stats-more svg { width: 14px; height: 14px; }
   #stats { scroll-margin-top: 1rem; }
   .hero-chips-mobile :global(.card-sources) { justify-content: flex-start; }
   @media (max-width: 880px) {
     .hero-chips-mobile { display: block; }
-    /* Phones: tiles of the main numbers; each leads to the full Stats box. */
-    .hero { flex-wrap: wrap; }
     .hero-stats-mobile {
       display: flex;
-      flex-basis: 100%;
-      gap: 10px;
-      margin-top: -0.25rem;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-top: 0.8rem;
     }
   }
 
@@ -2199,6 +2182,18 @@ function projectGroups(p: Project): string[] {
 </style>
 
 <script>
+  // In-page jumps marked data-smooth-scroll (the phone header's All stats)
+  // scroll there instead of jumping.
+  document.querySelectorAll<HTMLAnchorElement>('a[data-smooth-scroll]').forEach((a) => {
+    a.addEventListener('click', (e) => {
+      const target = document.querySelector(a.getAttribute('href') ?? '');
+      if (!target) return;
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      history.replaceState(null, '', a.getAttribute('href'));
+    });
+  });
+
   // Gallery wiring: prev/next buttons, position counter, keyboard
   // arrows. One small block per page; binds against every [data-gallery]
   // independently so the same code works whether the project has one
