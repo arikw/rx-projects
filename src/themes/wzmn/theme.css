@@ -255,8 +255,10 @@ body { font-feature-settings: normal; }
 .wz-top-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .wz-top-row > .eyebrow,
 .wz-top-row > .back { margin-top: 0; margin-bottom: 0; }
-/* The project page's own .back rule (a bottom margin) outranks the line
-   above; without it the link sits above Share's middle. */
+/* On a project page, Back to projects starts at the top of Share (not
+   centred on it). The page's own .back rule (a bottom margin) outranks the
+   line above, hence the margin reset here. */
+.detail .wz-top-row { align-items: flex-start; }
 .detail .wz-top-row > .back { margin: 0; display: inline-flex; align-items: center; }
 .detail .wz-top-row > .back .back-chevron { vertical-align: 0; }
 /* The project page's article has no padding of its own: its edges are the
