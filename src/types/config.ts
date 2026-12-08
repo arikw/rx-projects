@@ -133,6 +133,11 @@ export type NpmSourceConfig = {
   enabled: boolean;
   /** Explicit package list. Empty = fetch everything by maintainer. */
   packages: string[];
+  /** Background downloads per month that every package gets regardless of
+   *  real use (registry mirrors, scanners, bots — ~20–40 a month here even
+   *  for unused packages). Subtracted from each package's monthly count;
+   *  a count at or below it isn't shown. 0 / unset = shown as npm reports it. */
+  monthlyNoise?: number;
 };
 
 export type DockerSourceConfig = {

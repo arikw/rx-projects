@@ -324,6 +324,9 @@ export const fetchNpmProjects: Connector = async (config, options) => {
   writeNpmCache(cache);
   writeReadmeCache(readmeCache);
 
+  // The monthly count minus the background downloads every package gets.
+  const noise = Math.max(0, cfg.monthlyNoise ?? 0);
+
   return enriched.map<ConnectorResult>(({ entry, monthly, dependents, allTime, firstYear, readme }) => ({
     // npm registry is the origin. All-time → canonical `downloads`.
     origin: {
@@ -346,7 +349,7 @@ export const fetchNpmProjects: Connector = async (config, options) => {
       homepage: entry.package.links.homepage,
       stats: {
         downloads: allTime,
-        ...(monthly != null ? { downloadsMonthly: monthly } : {}),
+        ...(monthly != null && monthly > noise ? { downloadsMonthly: monthly - noise } : {}),
         ...(dependents != null && dependents > 0 ? { dependents } : {}),
       },
     },
