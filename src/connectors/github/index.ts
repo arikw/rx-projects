@@ -47,6 +47,7 @@ export default defineConnector({
         includeForks: cfg.includeForks,
         includeRepos: cfg.includeRepos,
         excludeRepos: cfg.excludeRepos,
+        releaseDownloadNoise: cfg.releaseDownloadNoise,
         fixtureMode: opts?.fixtureMode,
       }),
       fetchGithubProfile(handle, token),
@@ -84,6 +85,7 @@ export const fetchGithubProjects: Connector = async (config, options) => {
     includeForks: cfg.includeForks,
     includeRepos: cfg.includeRepos,
     excludeRepos: cfg.excludeRepos,
+    releaseDownloadNoise: cfg.releaseDownloadNoise,
     fixtureMode: options?.fixtureMode,
   });
 };

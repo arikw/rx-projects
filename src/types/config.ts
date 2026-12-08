@@ -127,6 +127,10 @@ export type GithubSourceConfig = {
   includeRepos?: string[];
   /** Repo names to omit from the dashboard. */
   excludeRepos: string[];
+  /** Downloads of a repo's release files that aren't real use (the
+   *  author's own checks). Taken off each repo's total; a total at or below
+   *  it isn't counted. 0 / unset = counted as GitHub reports it. */
+  releaseDownloadNoise?: number;
 };
 
 export type NpmSourceConfig = {

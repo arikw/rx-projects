@@ -331,7 +331,7 @@ const pageImage = project.banner ?? project.screenshots?.[0] ?? project.icon;
 const pageImageAlt = displayTitle;
 
 // Stats picked for the sidebar — only show ones with real values.
-type StatChip = { label: string; value: string; title?: string };
+type StatChip = { label: string; value: string; title?: string; note?: string };
 function formatNumber(n: number): string {
   if (n >= 1000000) {
     const v = (n / 1000000).toFixed(n >= 10000000 ? 0 : 1);
@@ -373,7 +373,18 @@ if (project.stats.dependents) stats.push({
   title: 'Other npm packages that depend on this one',
 });
 if (project.stats.users) stats.push({ label: 'Users', value: formatNumber(project.stats.users) });
-if (project.stats.downloads) stats.push({ label: 'Downloads', value: formatNumber(project.stats.downloads) });
+const DOWNLOAD_SOURCE_LABELS: Record<string, string> = {
+  github: 'GitHub releases', npm: 'npm', docker: 'Docker Hub', gnome: 'GNOME Extensions',
+  'google-play': 'Google Play', firefox: 'Firefox Add-ons', thunderbird: 'Thunderbird Add-ons',
+};
+if (project.stats.downloads) {
+  const from = (project.downloadsFrom ?? []).map((pl) => (DOWNLOAD_SOURCE_LABELS[pl] ?? pl));
+  stats.push({
+    label: 'Downloads',
+    value: formatNumber(project.stats.downloads),
+    ...(from.length ? { note: `from ${from.join(' + ')}` } : {}),
+  });
+}
 if (project.stats.rating) stats.push({
   label: 'Rating',
   value: `${formatRating(project.stats.rating.average)} / 5`,
@@ -852,7 +863,7 @@ function projectGroups(p: Project): string[] {
             <dl class="stats-list">
               {stats.map((s) => (
                 <div class="stat-row" title={s.title}>
-                  <dt>{s.label}</dt>
+                  <dt>{s.label}{s.note && <span class="stat-note">{s.note}</span>}</dt>
                   <dd>{s.value}</dd>
                 </div>
               ))}
@@ -1245,6 +1256,7 @@ function projectGroups(p: Project): string[] {
      collapse (880px). */
   .hero-chips-mobile { display: none; margin-top: 0.7rem; }
   .hero-stats-mobile { display: none; }
+  .stat-note { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
   .source-chip-icon, .hero-chips-mobile :global(.card-source-icon--brand) { width: 1.05em; height: 1.05em; flex: none; vertical-align: -0.15em; }
   .source-chip-icon { margin-right: 0.35em; }
   .hero-tile {

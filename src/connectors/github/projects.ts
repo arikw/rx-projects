@@ -103,12 +103,13 @@ export type GithubFetchInput = {
   handle: string;
   includeForks: boolean;
   includeRepos?: string[];
+  releaseDownloadNoise?: number;
   excludeRepos: string[];
   fixtureMode?: boolean;
 };
 
 export async function fetchGithubRepoProjects(input: GithubFetchInput): Promise<ConnectorResult[]> {
-  const { handle, includeForks, includeRepos = [], excludeRepos, fixtureMode } = input;
+  const { handle, includeForks, includeRepos = [], excludeRepos, fixtureMode, releaseDownloadNoise = 0 } = input;
   if (isPlaceholderHandle(handle)) return [];
   if (fixtureMode) return loadFixture('github');
 
@@ -170,6 +171,8 @@ export async function fetchGithubRepoProjects(input: GithubFetchInput): Promise<
   const socialImages = await fetchSocialImages(handle, keptRepos.map((r) => r.name), token);
   // Downloads of the repos' release files (the most downloaded file of each release).
   const releaseDownloads = await fetchReleaseDownloads(handle, keptRepos.map((r) => r.name), token);
+  const releaseNoise = Math.max(0, releaseDownloadNoise);
+  const releaseCount = (name: string) => Math.max(0, (releaseDownloads.get(name) ?? 0) - releaseNoise);
 
   // Android apps without a Pages favicon: their store icon from the source.
   const androidIcons = new Map<string, string>();
@@ -225,7 +228,7 @@ export async function fetchGithubRepoProjects(input: GithubFetchInput): Promise<
         stats: {
           stars: r.stargazers_count,
           forks: r.forks_count,
-          ...(releaseDownloads.get(r.name) ? { downloads: releaseDownloads.get(r.name) } : {}),
+          ...(releaseCount(r.name) ? { downloads: releaseCount(r.name) } : {}),
         },
       },
     };

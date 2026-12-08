@@ -325,9 +325,19 @@ function buildProject(group: ConnectorResult[]): Project {
 
   // 2) Reconcile each origin resource; collect contributions to sum.
   const contributions: CanonicalStats[] = [];
-  for (const cands of resources.values()) contributions.push(reconcileResource(cands));
-  if (standaloneOrigins.length) contributions.push(reconcileResource(standaloneOrigins));
-  for (const nat of natives) if (nat.stats) contributions.push(nat.stats);
+  // Which platform each contribution came from (for "where the downloads
+  // come from" on the project page).
+  const contributionPlatforms: string[] = [];
+  for (const cands of resources.values()) {
+    contributions.push(reconcileResource(cands));
+    contributionPlatforms.push((cands.find((c) => c.isOrigin) ?? cands[0]).rep.platform);
+  }
+  if (standaloneOrigins.length) {
+    contributions.push(reconcileResource(standaloneOrigins));
+    contributionPlatforms.push(standaloneOrigins[0].rep.platform);
+  }
+  for (const nat of natives) if (nat.stats) { contributions.push(nat.stats); contributionPlatforms.push(nat.platform); }
+  const downloadsFrom = [...new Set(contributionPlatforms.filter((_, i) => (contributions[i].downloads ?? 0) > 0))];
 
   // 3) Combine: sum additive metrics; rating not summed (pick max-count).
   const stats: CanonicalStats = {};
@@ -472,6 +482,7 @@ function buildProject(group: ConnectorResult[]): Project {
     url: primary.url ?? firstField(ordered, (r) => r.url) ?? '',
     tags,
     stats,
+    ...(downloadsFrom.length ? { downloadsFrom } : {}),
     language: firstField(ordered, (r) => r.language),
     contentLanguage: firstField(ordered, (r) => r.contentLanguage),
     updatedAt: updatedAts.sort().at(-1),
