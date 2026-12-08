@@ -344,8 +344,8 @@ body.changes-hidden .wz-eye .n { background: var(--muted); }
 /* Project page header on phones: the links (Chrome, GitHub, website…) are
    buttons in the Share button's look — light card, navy text, a border and
    the offset shadow — instead of pale chips that sink into the page. Below
-   them, the card's number row as a button of the same look, down to the
-   full Stats box. */
+   them, tiles of the main numbers (the number in the DOS face), each leading
+   down to the full Stats box. */
 .detail .hero-chips-mobile .card-sources { gap: 10px; }
 .detail .hero-chips-mobile .card-source {
   font: 500 14px/1 var(--sans);
@@ -366,23 +366,20 @@ body.changes-hidden .wz-eye .n { background: var(--muted); }
   transform: none;
   outline: none;
 }
-.detail .hero-stats-mobile {
+.detail .hero-tile {
   border-radius: 0;
   box-shadow: 3px 3px 0 var(--paper2);
-  color: var(--navy);
 }
-.detail .hero-stats-mobile .card-stats { opacity: 1; color: var(--fg); font-size: 14px; }
-.detail .hero-stats-mobile:hover,
-.detail .hero-stats-mobile:focus-visible {
+.detail .hero-tile-value { font: 400 24px/1 var(--dos); color: var(--navy); }
+.detail .hero-tile:hover,
+.detail .hero-tile:focus-visible {
   background: var(--navy);
   border-color: var(--navy);
   box-shadow: 3px 3px 0 var(--blue);
   outline: none;
 }
-.detail .hero-stats-mobile:hover .card-stats,
-.detail .hero-stats-mobile:focus-visible .card-stats,
-.detail .hero-stats-mobile:hover .hero-stats-go,
-.detail .hero-stats-mobile:focus-visible .hero-stats-go { color: var(--on-accent); }
+.detail .hero-tile:hover *,
+.detail .hero-tile:focus-visible * { color: var(--on-accent); }
 
 /* Install with Obtainium (project pages): the Share button's shape, in
    Obtainium's purple. On phones it's full width like Share, right above it. */

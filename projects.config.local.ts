@@ -79,6 +79,9 @@ const config: ProjectsConfig = {
       includeRepos: ['messages', 'r-recorder'],
       // This dashboard's own repo: a card linking back to the page itself.
       excludeRepos: [...baseConfig.sources.github.excludeRepos, 'rx-projects'],
+      // Every release here has at least one download of its file (my own
+      // check): one is taken off each repo's release downloads (2026-12-08).
+      releaseDownloadNoise: 1,
     },
     chrome: {
       ...baseConfig.sources.chrome,
