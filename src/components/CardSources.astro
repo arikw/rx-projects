@@ -3,6 +3,7 @@ import type { Project } from '../types/project';
 import { sourceLabel } from '../lib/source-label';
 import { getPlatformToSourceGroup } from '../connectors/_registry';
 import { resolveHomepageChip } from '../lib/homepage-chip';
+import { sourceIconPath } from '../lib/source-icons';
 
 interface Props {
   project: Project;
@@ -10,9 +11,11 @@ interface Props {
    *  - 'footer' → bottom of card with a divider rule above (default).
    *  - 'title'  → sits next to the title inside .card-head (legacy). */
   layout?: 'footer' | 'title';
+  /** Each link opens with its service's monochrome mark (project page). */
+  icons?: boolean;
 }
 
-const { project: p, layout = 'footer' } = Astro.props;
+const { project: p, layout = 'footer', icons = false } = Astro.props;
 
 const SOURCE_TO_GROUP: Record<string, string> = getPlatformToSourceGroup();
 const seen = new Set<string>();
@@ -36,6 +39,9 @@ if (chips.length === 0 && !homepageChip) {
   {chips.map(({ s, label, href }) => (
     href ? (
       <a class={`card-source card-source--${s}`} href={href} target="_blank" rel="noopener" title={href}>
+        {icons && sourceIconPath(s) && (
+          <svg class="card-source-icon card-source-icon--brand" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={sourceIconPath(s)} /></svg>
+        )}
         {label} <span class="card-source-arrow" aria-hidden="true">↗</span>
       </a>
     ) : (

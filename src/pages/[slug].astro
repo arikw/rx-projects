@@ -20,6 +20,7 @@ import { getReadmeCacheState, hasCachedReadme, readmeSlugFromSourceUrl, getReadm
 import { sanitizeMarkdownHtml } from '../lib/sanitize-md-html';
 import { pickCarouselReviews } from '../lib/pick-reviews';
 import { formatRating, formatStat } from '../lib/aggregate-stats';
+import { sourceIconPath } from '../lib/source-icons';
 import { readmeGalleryImages, dropOpeningBanner } from '../lib/readme-gallery';
 import { hasApkRelease } from '../lib/apk-release';
 import { resolveDisplayTitle } from '../lib/display-title';
@@ -647,20 +648,8 @@ function projectGroups(p: Project): string[] {
             this; the sidebar's "Find it on" card carries the same
             chips there. */}
         <div class="hero-chips-mobile" aria-label="Sources">
-          <CardSources project={project} layout="footer" />
+          <CardSources project={project} layout="footer" icons />
         </div>
-        {/* Phones: the card's number row, and a jump to the full Stats box,
-            which there sits below the whole README. */}
-        {heroTiles.length > 0 && (
-          <nav class="hero-stats-mobile" aria-label="Stats">
-            {heroTiles.map((t) => (
-              <a class="hero-tile" href="#stats">
-                <span class="hero-tile-value">{t.value}</span>
-                <span class="hero-tile-label">{t.label}</span>
-              </a>
-            ))}
-          </nav>
-        )}
         {obtainium && (
           <div class="install-cta">
             <a class="obtainium-button" href={obtainium.install} target="_blank" rel="noopener">
@@ -677,6 +666,19 @@ function projectGroups(p: Project): string[] {
           </div>
         )}
       </div>
+      {/* Phones: tiles of the main numbers, across the page under the
+          header; each leads to the full Stats box, which there sits
+          below the whole README. */}
+      {heroTiles.length > 0 && (
+        <nav class="hero-stats-mobile" aria-label="Stats">
+          {heroTiles.map((t) => (
+            <a class="hero-tile" href="#stats">
+              <span class="hero-tile-value">{t.value}</span>
+              <span class="hero-tile-label">{t.label}</span>
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
 
     <div class="content-grid">
@@ -882,7 +884,12 @@ function projectGroups(p: Project): string[] {
             <ul class="source-chips">
               {sourceChips.map((c) => (
                 <li>
-                  <a href={c.url} target="_blank" rel="noopener">{c.label} ↗</a>
+                  <a href={c.url} target="_blank" rel="noopener">
+                    {sourceIconPath(c.platform) && (
+                      <svg class="source-chip-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d={sourceIconPath(c.platform)} /></svg>
+                    )}
+                    {c.label} ↗
+                  </a>
                 </li>
               ))}
             </ul>
@@ -1238,6 +1245,8 @@ function projectGroups(p: Project): string[] {
      collapse (880px). */
   .hero-chips-mobile { display: none; margin-top: 0.7rem; }
   .hero-stats-mobile { display: none; }
+  .source-chip-icon, .hero-chips-mobile :global(.card-source-icon--brand) { width: 1.05em; height: 1.05em; flex: none; vertical-align: -0.15em; }
+  .source-chip-icon { margin-right: 0.35em; }
   .hero-tile {
     flex: 1 1 0;
     min-width: 0;
@@ -1259,10 +1268,12 @@ function projectGroups(p: Project): string[] {
   @media (max-width: 880px) {
     .hero-chips-mobile { display: block; }
     /* Phones: tiles of the main numbers; each leads to the full Stats box. */
+    .hero { flex-wrap: wrap; }
     .hero-stats-mobile {
       display: flex;
-      gap: 8px;
-      margin-top: 0.9rem;
+      flex-basis: 100%;
+      gap: 10px;
+      margin-top: -0.25rem;
     }
   }
 
