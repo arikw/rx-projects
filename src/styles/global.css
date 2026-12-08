@@ -2347,4 +2347,13 @@ a.filter-chip {
 /* Every tag in the list (it scrolls), no "+N more". */
 .filter-bar--dropdowns .filter-chip--overflow[hidden] { display: inline-flex; }
 .filter-bar--dropdowns [data-tag-toggle] { display: none; }
+/* The option under the pointer (or keyboard focus): a light band of the
+   accent, like a menu's highlighted row. The picked ones keep their fill. */
+.filter-bar--dropdowns .filter-chip:not([aria-pressed='true']):hover,
+.filter-bar--dropdowns .filter-chip:not([aria-pressed='true']):focus-visible {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  color: var(--accent);
+  outline: none;
+}
+.filter-bar--dropdowns .filter-chip[aria-pressed='true']:hover { filter: brightness(1.15); }
 .filter-bar--dropdowns .filter-chips-sep { align-self: auto; width: auto; height: 1px; margin: 4px 2px; }
