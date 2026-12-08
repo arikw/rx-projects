@@ -22,7 +22,7 @@ if (hasMore) {
   const end = after.indexOf('</p>');
   const inline = end >= 0 ? after.slice(0, end) : after;
   const tail = end >= 0 ? after.slice(end + 4).trim() : '';
-  const button = '<button type="button" class="site-about-more" aria-expanded="false">Read more</button>';
+  const button = '<button type="button" class="site-about-more" aria-expanded="false">Read more<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"/></svg></button>';
   html = `${before}<span class="site-about-rest">${inline}</span> ${button}${end >= 0 ? '</p>' : ''}`
     + (tail ? `<div class="site-about-rest">${tail}</div>` : '');
 }

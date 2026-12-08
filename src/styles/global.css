@@ -2212,6 +2212,8 @@ a.filter-chip {
   cursor: pointer;
 }
 .site-about-more:hover { text-decoration-thickness: 2px; }
+/* A down chevron: the text opens here, not on another page. */
+.site-about-more svg { width: 1em; height: 1em; margin-left: 2px; vertical-align: -0.15em; }
 .hero-title:has(+ .site-about--hero) { margin-bottom: 14px; }
 
 .site-about-body p {
