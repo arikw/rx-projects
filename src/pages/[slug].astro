@@ -634,7 +634,7 @@ function projectGroups(p: Project): string[] {
 
 <BaseLayout title={pageTitle} description={pageDesc} image={pageImage} imageAlt={pageImageAlt}>
   <article class="detail">
-    <a class="back" href={base}>← Back to projects</a>
+    <a class="back" href={base}><svg class="back-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Back to projects</a>
 
     <header class={`hero ${hasIcon ? 'has-icon' : ''}`}>
       {hasIcon && (
@@ -653,20 +653,20 @@ function projectGroups(p: Project): string[] {
             scroll past a long article to find them. Desktop hides
             this; the sidebar's "Find it on" card carries the same
             chips there. */}
-        <div class="hero-chips-mobile" aria-label="Sources">
-          <CardSources project={project} layout="footer" icons />
-        </div>
         {/* Phones: the card's own number row, and a button down to the full
             Stats box, which there sits below the whole README. */}
         {stats.length > 0 && (
           <div class="hero-stats-mobile">
             <CardStats project={project} yearStyle="inline" plain />
             <a class="hero-stats-more" href="#stats" data-smooth-scroll>
-              All stats
+              Project stats
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
         )}
+        <div class="hero-chips-mobile" aria-label="Sources">
+          <CardSources project={project} layout="footer" icons />
+        </div>
         {obtainium && (
           <div class="install-cta">
             <a class="obtainium-button" href={obtainium.install} target="_blank" rel="noopener">
@@ -1249,6 +1249,8 @@ function projectGroups(p: Project): string[] {
      collapse (880px). */
   .hero-chips-mobile { display: none; margin-top: 0.7rem; }
   .hero-stats-mobile { display: none; }
+  .back-chevron { width: 1em; height: 1em; vertical-align: -0.14em; margin-right: 0.35em; }
+  :global([dir='rtl']) .back-chevron { transform: scaleX(-1); margin-right: 0; margin-left: 0.35em; }
   .stat-note { display: block; font-size: 0.72rem; color: var(--muted); margin-top: 1px; }
   .source-chip-icon, .hero-chips-mobile :global(.card-source-icon--brand) { width: 1.05em; height: 1.05em; flex: none; vertical-align: -0.15em; }
   .source-chip-icon { margin-right: 0.35em; }
