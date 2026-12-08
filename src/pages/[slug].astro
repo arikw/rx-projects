@@ -663,7 +663,7 @@ function projectGroups(p: Project): string[] {
             <CardStats project={project} yearStyle="inline" plain />
             <a class="hero-stats-more" href="#stats" data-smooth-scroll>
               All stats
-              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
         )}
@@ -1269,8 +1269,12 @@ function projectGroups(p: Project): string[] {
     font-size: 0.8rem;
     text-decoration: none;
     white-space: nowrap;
+    /* At the end of the line (on a line of its own when the row wraps). */
+    margin-inline-start: auto;
   }
   .hero-stats-more svg { width: 14px; height: 14px; }
+  /* The chevron points the way the text reads. */
+  :global([dir='rtl']) .hero-stats-more svg { transform: scaleX(-1); }
   #stats { scroll-margin-top: 1rem; }
   .hero-chips-mobile :global(.card-sources) { justify-content: flex-start; }
   @media (max-width: 880px) {
