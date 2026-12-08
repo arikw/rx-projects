@@ -131,22 +131,35 @@ body { font-feature-settings: normal; }
   color: var(--glass);
   text-shadow: none;
 }
-@media (max-width: 620px) {
-  .wz-bar { padding: 12px 20px; row-gap: 8px; }
-  .wz-path, .wz-nav a { font-size: var(--wz-dos-20, 20px); }
+/* Up to 880px (where a project page's header switches to its phone
+   layout) the links are the bar's second line, under a faint rule. */
+@media (max-width: 880px) {
+  /* Side padding = the page's (24px, 16px on phones), so the path and the
+     links' text start where the page's content does. A link's text sits
+     10px into its box, hence the nav's 10px less. */
+  .wz-bar { padding: 12px 24px; row-gap: 8px; }
   /* Wrapped, the links are the next line on the screen, under a faint line
      across the bar; their text lines up under the path's. */
   .wz-nav {
     flex: 1 0 100%;
-    margin: 0 -20px;
-    padding: 8px 10px 0;
+    margin: 0 -24px;
+    padding: 8px 14px 0;
     border-top: 1px solid rgba(201, 207, 198, 0.2);
   }
 }
+@media (max-width: 620px) {
+  .wz-path, .wz-nav a { font-size: var(--wz-dos-20, 20px); }
+}
+@media (max-width: 600px) {
+  .wz-bar { padding-left: 16px; padding-right: 16px; }
+  .wz-nav { margin: 0 -16px; padding: 8px 6px 0; }
+}
 
 @media (max-width: 360px) {
-  /* The smallest phones: four links still on one line. */
+  /* The smallest phones: four links still on one line (their text still
+     16px in: 10px of nav + 6px of link). */
   .wz-nav a { font-size: var(--wz-dos-17, 17px); padding: 2px 6px; }
+  .wz-nav { padding: 8px 10px 0; }
 }
 
 /* ---- Page ------------------------------------------------------------------ */
@@ -246,12 +259,10 @@ body { font-feature-settings: normal; }
    above; without it the link sits above Share's middle. */
 .detail .wz-top-row > .back { margin: 0; display: inline-flex; align-items: center; }
 .detail .wz-top-row > .back .back-chevron { vertical-align: 0; }
-/* Phones: the Back / Share line close under the black bar (~14px), as in
-   the owner's mockup — not the page's 24px plus the project page's 16px. */
-@media (max-width: 620px) {
-  .detail { padding-top: 0; margin-top: -10px; }
-  .detail > .wz-top-row { margin-top: -16px; }
-}
+/* The project page's article has no padding of its own: its edges are the
+   page's, the same as the black bar's text above it. (The selector outranks
+   the page's scoped .detail rule.) */
+main.site-main > .detail { padding: 0; }
 .hero > .wz-top-row,
 .detail > .wz-top-row { margin-bottom: 12px; }
 .wz-share {
