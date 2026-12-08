@@ -144,10 +144,11 @@ export function aggregateStats(projects: Project[]): HeroStats {
     // Every `users` count represents people who installed at some point,
     // so when the project has no other install signal (`downloads` /
     // `installs`) we promote `users` into the cumulative "Downloads &
-    // pulls" bucket. Skip when downloads / installs is already tracked —
-    // those users would be a subset and double-count. Applies to active
-    // and retired projects alike.
-    const promotedDownloads = !directDownloads ? num(p.stats.users) : 0;
+    // pulls" bucket. When downloads / installs are tracked too, only the
+    // users beyond them count (they'd mostly be the same people) — so a
+    // store extension with a few downloads of its GitHub release files
+    // still counts its users. Applies to active and retired projects alike.
+    const promotedDownloads = Math.max(0, num(p.stats.users) - directDownloads);
     downloadsAndPulls += promotedDownloads;
 
     // Credit the contributing source-groups to the tile's sublabel —

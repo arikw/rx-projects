@@ -38,7 +38,7 @@ if (st.users && st.users > 0)
     icon: p.retired ? 'past-users' : 'users',
   });
 if (st.downloads && st.downloads > 0)
-  stats.push({ text: formatStat(st.downloads), title: 'Downloads / pulls (npm, Docker, GNOME, mirrors)', icon: 'download' });
+  stats.push({ text: formatStat(st.downloads), title: 'Downloads / pulls (npm, Docker, GNOME, GitHub releases, mirrors)', icon: 'download' });
 if (st.downloadsMonthly && st.downloadsMonthly > 0)
   stats.push({ text: `${formatStat(st.downloadsMonthly)}/mo`, title: 'npm downloads in the last 30 days', icon: 'download' });
 if (st.dependents && st.dependents > 0)

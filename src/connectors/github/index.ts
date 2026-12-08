@@ -18,7 +18,7 @@ export const urlExtractors: UrlIdExtractor[] = [
 export default defineConnector({
   key: 'github',
   label: 'GitHub',
-  emits: ['stars', 'forks'],
+  emits: ['stars', 'forks', 'downloads'],
   brandMark: {
     svg: iconSvg,
     tint: '#0a0c12',

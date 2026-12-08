@@ -3,6 +3,7 @@ import { loadFixture, isPlaceholderHandle } from '../../lib/fixtures';
 import { pagesUrlFor, fetchPagesMeta, readPagesCache, writePagesCache } from './pages';
 import { detectContentLanguage } from '../../lib/content-language';
 import { fetchSocialImages } from './social-images';
+import { fetchReleaseDownloads } from './release-downloads';
 
 const MOBILE_TOPICS = new Set([
   'android',
@@ -167,6 +168,8 @@ export async function fetchGithubRepoProjects(input: GithubFetchInput): Promise<
   // Custom social preview images → the card banner (the card shows it alone;
   // the project page keeps the icon in its header).
   const socialImages = await fetchSocialImages(handle, keptRepos.map((r) => r.name), token);
+  // Downloads of the repos' release files (the most downloaded file of each release).
+  const releaseDownloads = await fetchReleaseDownloads(handle, keptRepos.map((r) => r.name), token);
 
   // Android apps without a Pages favicon: their store icon from the source.
   const androidIcons = new Map<string, string>();
@@ -219,7 +222,11 @@ export async function fetchGithubRepoProjects(input: GithubFetchInput): Promise<
         // surfaces via `homepage` so the "ships as a site" signal isn't lost.
         icon: pagesEntry?.favicon ?? androidIcons.get(r.name) ?? undefined,
         banner: socialImages.get(r.name),
-        stats: { stars: r.stargazers_count, forks: r.forks_count },
+        stats: {
+          stars: r.stargazers_count,
+          forks: r.forks_count,
+          ...(releaseDownloads.get(r.name) ? { downloads: releaseDownloads.get(r.name) } : {}),
+        },
       },
     };
   });
