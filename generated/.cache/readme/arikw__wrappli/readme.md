@@ -43,8 +43,14 @@ home-screen shortcut:
 
 **Inside each app**
 - A header bar with the page title or address, or a floating menu button you can drag to any
-  edge. The menu: reload, reader view, **find in page**, copy link, share, open in the browser,
-  home, text and zoom, site permissions, and **Manage in Wrappli**.
+  edge, or full screen. The menu: reload, reader view,
+  **find in page**, copy link, share, open in the browser, home, text and zoom, site permissions,
+  and the app's **Settings**.
+- **User scripts** per app, like Greasemonkey or Tampermonkey: add a script from a link, from a
+  file, or by sharing its page on Greasy Fork to Wrappli. Each app has its own scripts; turn them
+  on or off, check for updates, see their code. The common `GM_*` functions are supported.
+- **App lock**: an app can ask for your fingerprint, face or screen lock before it opens, and
+  hides its preview in recent apps. Turning the lock off asks for it too.
 - Pull to refresh, a loading line, the back button, long press on links and images (open, copy,
   share), site shortcuts on a long press of the app icon, and the app in Android's Share menu when
   the site accepts shares.
@@ -82,6 +88,8 @@ home-screen shortcut:
   certificate (and be told if it ever changes). Certificate authorities you installed on the phone
   are trusted.
 - Sites are told the app is Chrome on a phone (or, if you choose, a desktop computer).
+- **20 languages.** Wrappli and its apps follow the phone's language, or the one you choose for
+  Wrappli and for each app.
 
 **Keeping apps up to date**
 - When a new Wrappli version changes the app template, **Update all** rebuilds every app in one go.
