@@ -1,14 +1,14 @@
 {
   "arikw/wrappli": {
     "apk": true,
-    "checkedAt": "2026-12-10T01:18:34.487Z"
+    "checkedAt": "2026-12-11T01:18:03.009Z"
   },
   "arikw/android-permissions-explorer": {
     "apk": false,
-    "checkedAt": "2026-12-10T01:18:35.006Z"
+    "checkedAt": "2026-12-11T01:18:03.537Z"
   },
   "arikw/adb-relay": {
     "apk": true,
-    "checkedAt": "2026-12-10T01:18:34.691Z"
+    "checkedAt": "2026-12-11T01:18:03.234Z"
   }
 }
