@@ -1,7 +1,7 @@
 {
   "podman-openrc-restart-policy-manager": 0,
   "fullscreen-magic-extension": 0,
-  "wrappli": 588,
+  "wrappli": 646,
   "rx-switcher-webgui": 0,
   "extension-page-context": 0,
   "chrome-extensions-reloader": 66,
@@ -42,5 +42,6 @@
   "vite-plugin-vue-static-sfc": 0,
   "express-response-hooks": 0,
   "rate-limited-queue": 0,
-  "docker-compose-webhook": 0
+  "docker-compose-webhook": 0,
+  "cal-link": 0
 }

@@ -81,6 +81,11 @@
       "pagesUrl": "https://arikw.github.io/medication-timing-pwa/",
       "favicon": "https://arikw.github.io/medication-timing-pwa/icons/icon.svg",
       "title": "Med Timing"
+    },
+    "cal-link": {
+      "pagesUrl": "https://arikw.github.io/cal-link/",
+      "favicon": "https://arikw.github.io/cal-link/icon.svg",
+      "title": "Add to calendar"
     }
   }
 }
