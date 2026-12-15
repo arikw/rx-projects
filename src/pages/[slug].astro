@@ -24,7 +24,7 @@ import { pickCarouselReviews } from '../lib/pick-reviews';
 import { formatRating } from '../lib/aggregate-stats';
 import { sourceIconPath } from '../lib/source-icons';
 import { readmeGalleryImages, dropOpeningBanner } from '../lib/readme-gallery';
-import { hasApkRelease } from '../lib/apk-release';
+import { hasApkRelease, latestRelease } from '../lib/apk-release';
 import { resolveDisplayTitle } from '../lib/display-title';
 import { buildMediaItems } from '../lib/media-items';
 import { computeGalleryRatio } from '../lib/gallery-ratio';
@@ -481,6 +481,50 @@ for (const platform of project.sources) {
   sourceChips.push({ platform, url, label: chipLabel(platform, url) });
 }
 
+// ─── Ways to install ─────────────────────────────────────────────
+// Every way this project can be installed, from what the page already knows:
+// its store listings (by their address; mirrors don't count), Obtainium, the
+// latest GitHub release's files, and npm / Docker as a command to copy. They
+// open in a dialog from the header's Install button, or on arrival when the
+// address ends in #install (a link to hand out: "how do I install it?").
+// A retired project's listings may be gone, so it gets none.
+type InstallOption = { key: string; name: string; note: string; icon?: string; iconViewBox?: string; href?: string; command?: string };
+const installOptions: InstallOption[] = [];
+if (!project.retired) {
+  const urls = [...new Set([...Object.values(project.sourceUrls ?? {}), project.url, project.homepage].filter(Boolean) as string[])];
+  const find = (re: RegExp) => urls.find((u) => { try { return re.test(new URL(u).hostname + new URL(u).pathname); } catch { return false; } });
+  const STORES: Array<{ key: string; re: RegExp; name: string; note: string }> = [
+    { key: 'chrome', re: /^(chromewebstore\.google\.com|chrome\.google\.com\/webstore)/i, name: 'Chrome Web Store', note: 'Add it to Chrome, or to Edge, Brave and other Chromium browsers.' },
+    { key: 'firefox', re: /^addons\.mozilla\.org/i, name: 'Firefox Add-ons', note: 'Add it to Firefox.' },
+    { key: 'thunderbird', re: /^addons\.thunderbird\.net/i, name: 'Thunderbird Add-ons', note: 'Add it to Thunderbird.' },
+    { key: 'gnome', re: /^extensions\.gnome\.org/i, name: 'GNOME Extensions', note: 'Install it on the GNOME desktop.' },
+    { key: 'google-play', re: /^play\.google\.com/i, name: 'Google Play', note: 'Install it on Android.' },
+  ];
+  for (const st of STORES) {
+    const href = find(st.re);
+    if (href) installOptions.push({ key: st.key, name: st.name, note: st.note, href, icon: sourceIconPath(st.key) });
+  }
+  if (obtainium) installOptions.push({
+    key: 'obtainium', name: 'Obtainium', note: 'Install it on Android from its releases, and get its updates.',
+    href: obtainium.install, icon: OBTAINIUM_ICON, iconViewBox: '68 96 63 63',
+  });
+  if (githubRepo) {
+    const rel = await latestRelease(githubRepo);
+    if (rel.files > 0) installOptions.push({
+      key: 'github', name: 'GitHub release',
+      note: rel.apk ? 'Download the latest APK and install it by hand.' : "Download the latest release's files.",
+      href: `${githubRepo.replace(/\/+$/, '')}/releases/latest`, icon: sourceIconPath('github'),
+    });
+  }
+  const npmUrl = find(/^(www\.)?npmjs\.com\/package\//i);
+  const npmName = npmUrl?.match(/npmjs\.com\/package\/((?:@[^/]+\/)?[^/?#]+)/i)?.[1];
+  if (npmName) installOptions.push({ key: 'npm', name: 'npm', note: 'Add it to a project.', command: `npm install ${decodeURIComponent(npmName)}`, href: npmUrl, icon: sourceIconPath('npm') });
+  const dockerUrl = find(/^hub\.docker\.com\/(r|_)\//i);
+  const dockerImage = dockerUrl?.match(/hub\.docker\.com\/(?:r\/([^/]+\/[^/?#]+)|_\/([^/?#]+))/i);
+  const image = dockerImage?.[1] ?? dockerImage?.[2];
+  if (image) installOptions.push({ key: 'docker', name: 'Docker Hub', note: 'Pull the image.', command: `docker pull ${image}`, href: dockerUrl, icon: sourceIconPath('docker') });
+}
+
 const hasBanner = !!project.banner;
 const hasIcon = !!project.icon;
 // Carousel feed = videos (first) + screenshots, dedup'd by src.
@@ -698,8 +742,46 @@ function projectGroups(p: Project): string[] {
             </p>
           </div>
         )}
+        {installOptions.length > 0 && (
+          <div class="install-open-row">
+            <button type="button" class="install-open" data-install-open aria-haspopup="dialog">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" /></svg>
+              <span>{obtainium ? 'All ways to install' : 'Install'}</span>
+            </button>
+          </div>
+        )}
       </div>
     </header>
+
+    {installOptions.length > 0 && (
+      <dialog class="install-dialog" aria-labelledby="install-title">
+        <div class="install-dialog-head">
+          <h2 id="install-title">Install {displayTitle}</h2>
+          <button type="button" class="install-close" data-install-close aria-label="Close">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" /></svg>
+          </button>
+        </div>
+        <ul class="install-list">
+          {installOptions.map((o) => (
+            <li class="install-option" data-install={o.key}>
+              {o.icon && (
+                <svg class="install-option-icon" viewBox={o.iconViewBox ?? '0 0 24 24'} aria-hidden="true"><path fill="currentColor" d={o.icon} /></svg>
+              )}
+              <div class="install-option-text">
+                <span class="install-option-name">{o.name}</span>
+                <span class="install-option-note">{o.note}</span>
+                {o.command && <code class="install-command">{o.command}</code>}
+              </div>
+              {o.command ? (
+                <button type="button" class="install-action" data-copy={o.command}>Copy</button>
+              ) : (
+                <a class="install-action" href={o.href} target="_blank" rel="noopener">{o.key === 'github' ? 'Download' : o.key === 'obtainium' ? 'Add' : 'Open'}<span aria-hidden="true"> ↗</span></a>
+              )}
+            </li>
+          ))}
+        </ul>
+      </dialog>
+    )}
 
     <div class="content-grid">
       <main class="main-col">
@@ -1395,6 +1477,94 @@ function projectGroups(p: Project): string[] {
   /* Install with Obtainium: Obtainium's purple, its icon. A theme can
      restyle it (the wzmn theme makes it match its Share button). */
   .install-cta { margin-top: 1rem; }
+
+  /* Install: the header's button, and the dialog with the ways to install. */
+  .install-open-row { margin-top: 1rem; }
+  .install-open {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font: 600 0.92rem/1 inherit;
+    font-family: inherit;
+    color: var(--on-accent);
+    background: var(--accent);
+    border: 1px solid var(--accent);
+    border-radius: 8px;
+    padding: 10px 16px;
+    cursor: pointer;
+  }
+  .install-open svg { width: 16px; height: 16px; }
+  .install-open:hover, .install-open:focus-visible { filter: brightness(1.1); outline: none; }
+  .install-dialog {
+    width: min(520px, calc(100vw - 32px));
+    max-height: calc(100dvh - 48px);
+    padding: 0;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: var(--card-bg);
+    color: var(--fg);
+    box-shadow: 0 20px 60px rgba(var(--shadow-rgb), 0.3);
+  }
+  .install-dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+  .install-dialog-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 18px 20px 10px;
+  }
+  .install-dialog-head h2 { margin: 0; font-size: 1.15rem; }
+  .install-close {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: none;
+    border: 0;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .install-close svg { width: 20px; height: 20px; }
+  .install-close:hover, .install-close:focus-visible { color: var(--fg); outline: none; }
+  .install-list { list-style: none; margin: 0; padding: 0 20px 18px; }
+  .install-option {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 0;
+    border-top: 1px solid var(--border);
+  }
+  .install-option-icon { flex: none; width: 26px; height: 26px; color: var(--fg); }
+  .install-option-text { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+  .install-option-name { font-weight: 600; }
+  .install-option-note { font-size: 0.85rem; color: var(--muted); }
+  .install-command {
+    margin-top: 4px;
+    font-size: 0.82rem;
+    padding: 4px 8px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    overflow-wrap: anywhere;
+  }
+  .install-action {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 2px;
+    font: inherit;
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--accent);
+    background: none;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 7px 12px;
+    text-decoration: none;
+    cursor: pointer;
+  }
+  .install-action:hover, .install-action:focus-visible { border-color: var(--accent); outline: none; }
   .obtainium-button {
     display: inline-flex;
     align-items: center;
@@ -2219,6 +2389,47 @@ function projectGroups(p: Project): string[] {
 </style>
 
 <script>
+  // Ways to install: the dialog opens from the Install button, and on arrival
+  // (or a later jump) when the address ends in #install; closing it drops the
+  // #install so a reload doesn't reopen it. A click on the dim backdrop
+  // closes it (the dialog has no padding of its own, so such a click lands
+  // on the dialog element itself). Copy puts the command on the clipboard.
+  {
+    const dlg = document.querySelector<HTMLDialogElement>('.install-dialog');
+    if (dlg) {
+      const open = () => { if (!dlg.open) dlg.showModal(); };
+      document.querySelectorAll<HTMLButtonElement>('[data-install-open]').forEach((b) =>
+        b.addEventListener('click', () => { history.replaceState(null, '', '#install'); open(); }),
+      );
+      dlg.querySelector('[data-install-close]')?.addEventListener('click', () => dlg.close());
+      dlg.addEventListener('click', (e) => { if (e.target === dlg) dlg.close(); });
+      dlg.addEventListener('close', () => {
+        if (location.hash === '#install') history.replaceState(null, '', location.pathname + location.search);
+      });
+      const fromHash = () => { if (location.hash === '#install') open(); };
+      fromHash();
+      window.addEventListener('hashchange', fromHash);
+      dlg.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+        b.addEventListener('click', async () => {
+          const text = b.dataset.copy ?? '';
+          try {
+            if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+            else {
+              const ta = Object.assign(document.createElement('textarea'), { value: text });
+              ta.style.cssText = 'position:fixed;opacity:0';
+              document.body.appendChild(ta);
+              ta.select();
+              document.execCommand('copy');
+              ta.remove();
+            }
+            b.textContent = 'Copied';
+            setTimeout(() => { b.textContent = 'Copy'; }, 1600);
+          } catch { /* nothing to do */ }
+        });
+      });
+    }
+  }
+
   // In-page jumps marked data-smooth-scroll (the phone header's All stats)
   // scroll there instead of jumping.
   document.querySelectorAll<HTMLAnchorElement>('a[data-smooth-scroll]').forEach((a) => {
