@@ -614,14 +614,27 @@ html.wz-arrive.from-crt .page { animation-delay: 0.25s; }
 }
 .detail .discovery .carousel-arrow:disabled:hover { transform: translateY(-50%); }
 
-/* Pressed: a button with an offset shadow sinks into it — it moves onto
-   the shadow's place and the shadow goes — instead of the template's
-   shrink. (`translate` leaves each button's own `transform` alone.) */
+/* Pressed: a button with an offset shadow sinks part way into it (2 of its
+   3px; a 1px shadow stays) in a quick slide, instead of the template's
+   shrink. `translate` leaves each button's own `transform` alone. The
+   transition list keeps the buttons' colour changes. */
+:is(.wz-share, .wz-eye, .filter-dd, .show-more, .obtainium-button,
+    .detail .main-col .carousel-arrow, .detail .discovery .carousel-arrow, .review-carousel .review-arrow,
+    .detail .hero-chips-mobile a.card-source, .hero-stats-more) {
+  transition: translate 70ms ease-out, box-shadow 70ms ease-out,
+    background-color 0.15s, color 0.15s, border-color 0.15s;
+}
 :is(.wz-share, .wz-eye, .filter-dd, .show-more, .obtainium-button,
     .detail .main-col .carousel-arrow, .detail .discovery .carousel-arrow, .review-carousel .review-arrow,
     .detail .hero-chips-mobile a.card-source):not(:disabled):active {
   scale: none;
-  translate: 3px 3px;
-  box-shadow: none !important;
+  translate: 2px 2px;
+  box-shadow: 1px 1px 0 var(--paper2) !important;
 }
-.hero-stats-more:active { scale: none; translate: 2px 2px; box-shadow: none !important; }
+/* Pointed at first (wider screens), the shadow is already blue. */
+:is(.wz-share, .wz-eye, .filter-dd, .show-more,
+    .detail .main-col .carousel-arrow, .detail .discovery .carousel-arrow, .review-carousel .review-arrow,
+    .detail .hero-chips-mobile a.card-source):not(:disabled):hover:active { box-shadow: 1px 1px 0 var(--blue) !important; }
+.detail .install-cta .obtainium-button:hover:active { box-shadow: 1px 1px 0 #9b58dc !important; }
+/* Project stats has a 2px shadow: half of it. */
+.hero-stats-more:active { scale: none; translate: 1px 1px; box-shadow: 1px 1px 0 var(--paper2) !important; }
