@@ -9,7 +9,8 @@
 import { readJsonCache, writeJsonCache } from './json-cache';
 
 const CACHE = 'generated/.cache/github/apk-releases.json';
-type Release = { apk: boolean; files: number };
+/** apkName: the APK's file name when the release has exactly one. */
+type Release = { apk: boolean; files: number; apkName?: string };
 type Cache = Record<string, Release & { checkedAt: string }>;
 const NONE: Release = { apk: false, files: 0 };
 
@@ -34,7 +35,8 @@ async function check(key: string): Promise<Release> {
     if (res.status === 404) found = NONE; // no release (or no repo)
     else if (res.ok) {
       const assets = ((await res.json()) as { assets?: Array<{ name?: string }> }).assets ?? [];
-      found = { apk: assets.some((a) => /\.apk$/i.test(a.name ?? '')), files: assets.length };
+      const apks = assets.filter((a) => /\.apk$/i.test(a.name ?? ''));
+      found = { apk: apks.length > 0, files: assets.length, ...(apks.length === 1 ? { apkName: apks[0].name } : {}) };
     }
     if (found) {
       cache[key] = { ...found, checkedAt: new Date().toISOString() };
@@ -45,7 +47,7 @@ async function check(key: string): Promise<Release> {
     /* network — fall through to the cache */
   }
   const c = cache[key];
-  return c ? { apk: c.apk, files: c.files ?? 0 } : NONE;
+  return c ? { apk: c.apk, files: c.files ?? 0, ...(c.apkName ? { apkName: c.apkName } : {}) } : NONE;
 }
 
 export function latestRelease(repoUrl: string): Promise<Release> {

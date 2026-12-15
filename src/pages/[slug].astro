@@ -504,18 +504,23 @@ if (!project.retired) {
     const href = find(st.re);
     if (href) installOptions.push({ key: st.key, name: st.name, note: st.note, href, icon: sourceIconPath(st.key) });
   }
+  // The latest release, before Obtainium. An Android app's single APK is
+  // linked directly (GitHub's lasting "latest release's file" address, so it
+  // follows new releases); otherwise the release's page.
+  if (githubRepo) {
+    const rel = await latestRelease(githubRepo);
+    const repoUrl = githubRepo.replace(/\/+$/, '');
+    if (rel.files > 0) installOptions.push({
+      key: 'github', name: 'GitHub release',
+      note: rel.apkName ? 'Download the APK and install it by hand.' : rel.apk ? 'Download the latest APK and install it by hand.' : "Download the latest release's files.",
+      href: rel.apkName ? `${repoUrl}/releases/latest/download/${encodeURIComponent(rel.apkName)}` : `${repoUrl}/releases/latest`,
+      icon: sourceIconPath('github'),
+    });
+  }
   if (obtainium) installOptions.push({
     key: 'obtainium', name: 'Obtainium', note: 'Install it on Android from its releases, and get its updates.',
     href: obtainium.install, icon: OBTAINIUM_ICON, iconViewBox: '68 96 63 63',
   });
-  if (githubRepo) {
-    const rel = await latestRelease(githubRepo);
-    if (rel.files > 0) installOptions.push({
-      key: 'github', name: 'GitHub release',
-      note: rel.apk ? 'Download the latest APK and install it by hand.' : "Download the latest release's files.",
-      href: `${githubRepo.replace(/\/+$/, '')}/releases/latest`, icon: sourceIconPath('github'),
-    });
-  }
   const npmUrl = find(/^(www\.)?npmjs\.com\/package\//i);
   const npmName = npmUrl?.match(/npmjs\.com\/package\/((?:@[^/]+\/)?[^/?#]+)/i)?.[1];
   if (npmName) installOptions.push({ key: 'npm', name: 'npm', note: 'Add it to a project.', command: `npm install ${decodeURIComponent(npmName)}`, href: npmUrl, icon: sourceIconPath('npm') });
