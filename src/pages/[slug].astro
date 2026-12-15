@@ -490,10 +490,21 @@ const readmeShots =
   !(project.screenshots?.length || project.videos?.length) && readmeHtml
     ? await readmeGalleryImages(readmeHtml, base)
     : [];
-const galleryProject = readmeShots.length ? { ...project, screenshots: readmeShots } : project;
 // An opening banner image (still the gallery's first slide) isn't repeated
 // at the top of the README text.
+const readmeBeforeDrop = readmeHtml;
 if (readmeHtml) readmeHtml = await dropOpeningBanner(readmeHtml, base);
+const readmeOpensWithBanner = !!readmeBeforeDrop && readmeHtml !== readmeBeforeDrop;
+// A gallery made from the README leads with the project's banner (its cover,
+// e.g. the repo's social preview), unless the README already opens with one.
+const galleryProject = readmeShots.length
+  ? {
+      ...project,
+      screenshots: project.banner && !readmeOpensWithBanner && !readmeShots.includes(project.banner)
+        ? [project.banner, ...readmeShots]
+        : readmeShots,
+    }
+  : project;
 // Those images stay in the README text, small: a click opens the gallery's
 // viewer on the same image (script below), so the text keeps its context
 // without showing every image twice at full size.
