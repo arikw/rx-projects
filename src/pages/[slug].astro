@@ -1548,7 +1548,9 @@ function projectGroups(p: Project): string[] {
        the gallery boundary without breaking vertical page scroll. */
     overscroll-behavior-x: contain;
   }
-  .gallery-track:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  /* Keyboard focus only: a click or tap on a card inside draws no frame. */
+  .gallery-track:focus { outline: none; }
+  .gallery-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .gallery-slide {
     /* Width deliberately leaves room on either side of the centred
        slide so the neighbouring slides peek in — visual hint that
@@ -2168,7 +2170,8 @@ function projectGroups(p: Project): string[] {
     scrollbar-width: thin;
     border-radius: 12px;
   }
-  .discovery-track:focus { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .discovery-track:focus { outline: none; }
+  .discovery-track:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
   .discovery-cell {
     /* Desktop: 3 cards per page — (100% - 2 × 28px) / 3 */
     flex: 0 0 calc((100% - 56px) / 3);
