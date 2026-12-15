@@ -614,17 +614,44 @@ html.wz-arrive.from-crt .page { animation-delay: 0.25s; }
 }
 .detail .discovery .carousel-arrow:disabled:hover { transform: translateY(-50%); }
 
+/* Install (a project page): the button in the Share look, the dialog a
+   square card with the offset shadow, its name in the computer's font. */
+.detail .install-open-row .install-open {
+  font: 500 14px/1 var(--sans);
+  color: var(--navy);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: 3px 3px 0 var(--paper2);
+  padding: 10px 14px;
+}
+.detail .install-open-row .install-open:hover,
+.detail .install-open-row .install-open:focus-visible { filter: none; background: var(--navy); color: var(--on-accent); border-color: var(--navy); box-shadow: 3px 3px 0 var(--blue); }
+.detail .install-dialog { border-color: var(--navy); box-shadow: 6px 6px 0 var(--paper2); }
+.detail .install-dialog::backdrop { background: rgba(14, 26, 48, 0.55); }
+.detail .install-dialog-head h2 { font: 400 24px/1.1 var(--dos); color: var(--navy); }
+.detail .install-option-icon { color: var(--navy); }
+.detail .install-command { font-family: var(--mono); background: var(--bg); }
+.detail .install-action {
+  color: var(--navy);
+  background: var(--card-bg);
+  border: 1px solid var(--border);
+  box-shadow: 2px 2px 0 var(--paper2);
+  font-weight: 500;
+}
+.detail .install-action:hover,
+.detail .install-action:focus-visible { background: var(--navy); color: var(--on-accent); border-color: var(--navy); box-shadow: 2px 2px 0 var(--blue); }
+
 /* Pressed: a button with an offset shadow sinks a little into it (1 of its
    3px; a 2px shadow stays) in a quick slide, instead of the template's
    shrink. `translate` leaves each button's own `transform` alone. The
    transition list keeps the buttons' colour changes. */
-:is(.wz-share, .wz-eye, .filter-dd, .show-more, .obtainium-button,
+:is(.wz-share, .wz-eye, .filter-dd, .show-more, .obtainium-button, .install-open, .install-action,
     .detail .main-col .carousel-arrow, .detail .discovery .carousel-arrow, .review-carousel .review-arrow,
     .detail .hero-chips-mobile a.card-source, .hero-stats-more) {
   transition: translate 70ms ease-out, box-shadow 70ms ease-out,
     background-color 0.15s, color 0.15s, border-color 0.15s;
 }
-:is(.wz-share, .wz-eye, .filter-dd, .show-more, .obtainium-button,
+:is(.wz-share, .wz-eye, .filter-dd, .show-more, .obtainium-button, .install-open,
     .detail .main-col .carousel-arrow, .detail .discovery .carousel-arrow, .review-carousel .review-arrow,
     .detail .hero-chips-mobile a.card-source):not(:disabled):active {
   scale: none;
@@ -637,4 +664,5 @@ html.wz-arrive.from-crt .page { animation-delay: 0.25s; }
     .detail .hero-chips-mobile a.card-source):not(:disabled):hover:active { box-shadow: 2px 2px 0 var(--blue) !important; }
 .detail .install-cta .obtainium-button:hover:active { box-shadow: 2px 2px 0 #9b58dc !important; }
 /* Project stats has a 2px shadow: half of it. */
+.detail .install-action:active { scale: none; translate: 1px 1px; box-shadow: 1px 1px 0 var(--paper2) !important; }
 .hero-stats-more:active { scale: none; translate: 1px 1px; box-shadow: 1px 1px 0 var(--paper2) !important; }
