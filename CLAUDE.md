@@ -73,6 +73,8 @@ External images / MP4 videos referenced by connectors are downloaded into a loca
 
 **Why both must be committed by CI:** the workflow runs `actions/checkout` on a clean runner, so anything gitignored is absent. If only the url-map is committed, `cacheMedia` sees an entry but the bytes aren't on disk → `dist/_cache/` ends up empty → Pages 404s. The presence-check in `src/lib/media-cache.ts` is the safety net for fresh forks / new connectors / orphaned entries — it re-downloads when the disk file is missing. But the commit pattern keeps the cron fast and offline-resilient.
 
+**A push that changes only `generated/` or `public/_cache/` doesn't start the deploy** (`paths-ignore` in `deploy.yml`, so the cron's commit-back doesn't loop). To publish a hand-committed cache, push it together with another change, or run the workflow by hand.
+
 **Don't rewrite raw connector caches.** `generated/.cache/<connector>/data.json` stores ORIGINAL upstream URLs on purpose — the rewrite is a build-time step in `load-projects.ts`, not something the connector does. Rewriting `data.json` would break the url-map lookup.
 
 For extending the cache (e.g. transcoding YouTube embeds to local MP4 via `yt-dlp`), see `docs/skills/cache-media.md`.
