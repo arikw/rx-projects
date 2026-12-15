@@ -2383,3 +2383,12 @@ a.filter-chip {
 }
 .filter-bar--dropdowns .filter-chip[aria-pressed='true']:hover { filter: brightness(1.15); }
 .filter-bar--dropdowns .filter-chips-sep { align-self: auto; width: auto; height: 1px; margin: 4px 2px; }
+
+/* Pressed: every button (and the link buttons: a project's links, Project
+   stats) shrinks a little while held, so a tap or click visibly lands.
+   The separate `scale` property leaves each button's own `transform`
+   (e.g. the arrows' centring) alone; no transition of its own, so the
+   buttons' colour transitions stay as they are. */
+:is(button, a.card-source, .hero-stats-more, a.source-chip):not(:disabled):active {
+  scale: 0.94;
+}
