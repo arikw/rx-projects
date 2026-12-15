@@ -2,216 +2,220 @@
   "arikw/wrappli": {
     "apk": true,
     "files": 1,
-    "checkedAt": "2026-12-15T14:11:18.905Z"
+    "apkUrl": "https://github.com/arikw/wrappli/releases/download/v0.1.11/wrappli.apk",
+    "checkedAt": "2026-12-15T15:15:11.201Z"
   },
   "arikw/android-permissions-explorer": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:28.889Z"
+    "checkedAt": "2026-12-15T15:15:22.045Z"
   },
   "arikw/adb-relay": {
     "apk": true,
     "files": 1,
-    "checkedAt": "2026-12-15T14:11:19.968Z"
+    "apkUrl": "https://github.com/arikw/adb-relay/releases/download/v1.0.4/adb-relay-1.0.4.apk",
+    "checkedAt": "2026-12-15T15:15:12.358Z"
   },
   "arikw/cal-link": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:19.293Z"
+    "checkedAt": "2026-12-15T15:15:11.596Z"
   },
   "arikw/chrome-extensions-reloader": {
     "apk": false,
     "files": 1,
-    "checkedAt": "2026-12-15T14:11:17.175Z"
+    "checkedAt": "2026-12-15T15:15:08.894Z"
   },
   "arikw/fullscreen-magic-extension": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:17.531Z"
+    "checkedAt": "2026-12-15T15:15:09.506Z"
   },
   "arikw/write-right-extension": {
     "apk": false,
     "files": 1,
-    "checkedAt": "2026-12-15T14:11:17.883Z"
+    "checkedAt": "2026-12-15T15:15:09.863Z"
   },
   "arikw/yamina": {
     "apk": false,
     "files": 1,
-    "checkedAt": "2026-12-15T14:11:18.221Z"
+    "checkedAt": "2026-12-15T15:15:10.205Z"
   },
   "arikw/docker-compose-webhook": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:18.560Z"
+    "checkedAt": "2026-12-15T15:15:10.682Z"
   },
   "arikw/messages": {
     "apk": true,
     "files": 1,
-    "checkedAt": "2026-12-15T14:11:19.633Z"
+    "apkUrl": "https://github.com/arikw/messages/releases/download/v1.10.2-plus.1/messages-plus-1.10.2-plus.1.apk",
+    "checkedAt": "2026-12-15T15:15:11.921Z"
   },
   "arikw/netveto": {
     "apk": false,
     "files": 2,
-    "checkedAt": "2026-12-15T14:11:20.289Z"
+    "checkedAt": "2026-12-15T15:15:12.706Z"
   },
   "arikw/medication-timing-pwa": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:20.641Z"
+    "checkedAt": "2026-12-15T15:15:13.081Z"
   },
   "arikw/rx-browser-bridge-mcp": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:20.986Z"
+    "checkedAt": "2026-12-15T15:15:13.408Z"
   },
   "arikw/live-dev-portfolio": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:21.466Z"
+    "checkedAt": "2026-12-15T15:15:13.817Z"
   },
   "arikw/melllm-models": {
     "apk": false,
     "files": 5,
-    "checkedAt": "2026-12-15T14:11:21.772Z"
+    "checkedAt": "2026-12-15T15:15:14.475Z"
   },
   "arikw/r-recorder": {
     "apk": true,
     "files": 1,
-    "checkedAt": "2026-12-15T14:11:22.115Z"
+    "apkUrl": "https://github.com/arikw/r-recorder/releases/download/v2.5.0-r3/r-recorder-2.5.0-r3.apk",
+    "checkedAt": "2026-12-15T15:15:14.821Z"
   },
   "arikw/lossmol-thunderbird-rtl-support": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:22.501Z"
+    "checkedAt": "2026-12-15T15:15:15.185Z"
   },
   "arikw/rx-tech-blog": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:22.820Z"
+    "checkedAt": "2026-12-15T15:15:15.518Z"
   },
   "arikw/rx-input-layout-switcher": {
     "apk": false,
     "files": 1,
-    "checkedAt": "2026-12-15T14:11:23.185Z"
+    "checkedAt": "2026-12-15T15:15:15.940Z"
   },
   "arikw/podman-openrc-restart-policy-manager": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:23.590Z"
+    "checkedAt": "2026-12-15T15:15:16.314Z"
   },
   "arikw/rx-node-express-mysql-skeleton": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:23.919Z"
+    "checkedAt": "2026-12-15T15:15:16.642Z"
   },
   "arikw/move-it-game": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:24.253Z"
+    "checkedAt": "2026-12-15T15:15:17.000Z"
   },
   "arikw/vue-local-storage-reactivity": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:24.539Z"
+    "checkedAt": "2026-12-15T15:15:17.325Z"
   },
   "arikw/claude-code-matrix-bridge": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:24.883Z"
+    "checkedAt": "2026-12-15T15:15:17.626Z"
   },
   "arikw/rx-mysql": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:25.220Z"
+    "checkedAt": "2026-12-15T15:15:17.973Z"
   },
   "arikw/rx-kids-games-portal": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:25.552Z"
+    "checkedAt": "2026-12-15T15:15:18.289Z"
   },
   "arikw/kids-keyboard-game": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:25.868Z"
+    "checkedAt": "2026-12-15T15:15:18.620Z"
   },
   "arikw/multiplication-table-practice": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:26.182Z"
+    "checkedAt": "2026-12-15T15:15:18.932Z"
   },
   "arikw/rx-switcher-webgui": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:26.533Z"
+    "checkedAt": "2026-12-15T15:15:19.276Z"
   },
   "arikw/flat-promise": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:26.953Z"
+    "checkedAt": "2026-12-15T15:15:19.629Z"
   },
   "arikw/outlook-duplicated-items-remover": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:27.286Z"
+    "checkedAt": "2026-12-15T15:15:19.967Z"
   },
   "arikw/itm-to-wgs84-converter": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:27.611Z"
+    "checkedAt": "2026-12-15T15:15:20.469Z"
   },
   "arikw/docker-compose-env-manager": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:27.901Z"
+    "checkedAt": "2026-12-15T15:15:20.904Z"
   },
   "arikw/extension-page-context": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:28.220Z"
+    "checkedAt": "2026-12-15T15:15:21.320Z"
   },
   "arikw/cs-haifa-website": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:28.541Z"
+    "checkedAt": "2026-12-15T15:15:21.705Z"
   },
   "arikw/outlook-folder-sync": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:29.254Z"
+    "checkedAt": "2026-12-15T15:15:22.354Z"
   },
   "arikw/contact-me": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:29.643Z"
+    "checkedAt": "2026-12-15T15:15:22.673Z"
   },
   "arikw/vite-plugin-vue-static-sfc": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:30.033Z"
+    "checkedAt": "2026-12-15T15:15:23.007Z"
   },
   "arikw/express-response-hooks": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:30.370Z"
+    "checkedAt": "2026-12-15T15:15:23.380Z"
   },
   "arikw/israeli-localities": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:30.695Z"
+    "checkedAt": "2026-12-15T15:15:23.754Z"
   },
   "arikw/rate-limited-queue": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:31.040Z"
+    "checkedAt": "2026-12-15T15:15:24.160Z"
   },
   "arikw/nuxt-with-vue-cli-poc": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:31.360Z"
+    "checkedAt": "2026-12-15T15:15:24.456Z"
   },
   "arikw/dockerized-android-debug-tools-poc": {
     "apk": false,
     "files": 0,
-    "checkedAt": "2026-12-15T14:11:31.681Z"
+    "checkedAt": "2026-12-15T15:15:24.766Z"
   }
 }
