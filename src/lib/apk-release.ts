@@ -82,8 +82,14 @@ async function check(key: string): Promise<Release> {
   } catch {
     /* network — fall through to the cache */
   }
+  // The API couldn't be asked: what we read last time. If that was an older
+  // release than the one now out, its APK address is stale, so it's left
+  // out: the dialog then links the latest release's page until a build reads
+  // the new file.
   const c = cache[key];
-  return c ? { apk: c.apk, files: c.files ?? 0, ...(c.apkUrl ? { apkUrl: c.apkUrl } : {}) } : NONE;
+  if (!c) return NONE;
+  const stale = tag !== undefined && c.tag !== tag;
+  return { apk: c.apk, files: c.files ?? 0, ...(c.apkUrl && !stale ? { apkUrl: c.apkUrl } : {}) };
 }
 
 export function latestRelease(repoUrl: string): Promise<Release> {
