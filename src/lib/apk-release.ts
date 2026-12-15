@@ -1,6 +1,7 @@
-// Does a GitHub repo's latest release ship an Android APK? Decides the
-// project page's "Install with Obtainium" button for Android projects
-// (Obtainium installs and updates apps from a repo's releases). One API call
+// A GitHub repo's latest release: does it ship an Android APK, and how many
+// files does it have? Decides the project page's "Install with Obtainium"
+// button for Android projects (Obtainium installs and updates apps from a
+// repo's releases) and its install options' "latest release". One API call
 // per repo per build; the answer is kept in generated/.cache so a failed call
 // (rate limit, network) reuses the last known one instead of dropping the
 // button.
@@ -8,17 +9,19 @@
 import { readJsonCache, writeJsonCache } from './json-cache';
 
 const CACHE = 'generated/.cache/github/apk-releases.json';
-type Cache = Record<string, { apk: boolean; checkedAt: string }>;
+type Release = { apk: boolean; files: number };
+type Cache = Record<string, Release & { checkedAt: string }>;
+const NONE: Release = { apk: false, files: 0 };
 
 let cache: Cache | null = null;
-const inFlight = new Map<string, Promise<boolean>>();
+const inFlight = new Map<string, Promise<Release>>();
 
 function repoKey(url: string): string | null {
   const m = url.match(/github\.com\/([^/]+)\/([^/#?]+)/i);
   return m ? `${m[1]}/${m[2].replace(/\.git$/, '')}` : null;
 }
 
-async function check(key: string): Promise<boolean> {
+async function check(key: string): Promise<Release> {
   cache ??= readJsonCache<Cache>(CACHE, {});
   const headers: Record<string, string> = {
     Accept: 'application/vnd.github+json',
@@ -27,26 +30,31 @@ async function check(key: string): Promise<boolean> {
   if (process.env.GITHUB_TOKEN) headers.Authorization = `Bearer ${process.env.GITHUB_TOKEN}`;
   try {
     const res = await fetch(`https://api.github.com/repos/${key}/releases/latest`, { headers });
-    let apk: boolean | null = null;
-    if (res.status === 404) apk = false; // no release (or no repo)
+    let found: Release | null = null;
+    if (res.status === 404) found = NONE; // no release (or no repo)
     else if (res.ok) {
-      const rel = (await res.json()) as { assets?: Array<{ name?: string }> };
-      apk = (rel.assets ?? []).some((a) => /\.apk$/i.test(a.name ?? ''));
+      const assets = ((await res.json()) as { assets?: Array<{ name?: string }> }).assets ?? [];
+      found = { apk: assets.some((a) => /\.apk$/i.test(a.name ?? '')), files: assets.length };
     }
-    if (apk !== null) {
-      cache[key] = { apk, checkedAt: new Date().toISOString() };
+    if (found) {
+      cache[key] = { ...found, checkedAt: new Date().toISOString() };
       writeJsonCache(CACHE, cache);
-      return apk;
+      return found;
     }
   } catch {
     /* network — fall through to the cache */
   }
-  return cache[key]?.apk ?? false;
+  const c = cache[key];
+  return c ? { apk: c.apk, files: c.files ?? 0 } : NONE;
 }
 
-export function hasApkRelease(repoUrl: string): Promise<boolean> {
+export function latestRelease(repoUrl: string): Promise<Release> {
   const key = repoKey(repoUrl);
-  if (!key) return Promise.resolve(false);
+  if (!key) return Promise.resolve(NONE);
   if (!inFlight.has(key)) inFlight.set(key, check(key));
   return inFlight.get(key)!;
+}
+
+export async function hasApkRelease(repoUrl: string): Promise<boolean> {
+  return (await latestRelease(repoUrl)).apk;
 }
