@@ -7,6 +7,7 @@ import type {
 } from '../types/project';
 import type { UrlIdExtractor } from '../connectors/_define';
 import { getAllUrlExtractors, getPlatformToSourceGroup } from '../connectors/_registry';
+import config from './load-config';
 
 const ALL_EXTRACTORS: UrlIdExtractor[] = getAllUrlExtractors();
 
@@ -116,6 +117,20 @@ const PLATFORM_TO_SOURCE_GROUP: Record<string, string> = {
   ...getPlatformToSourceGroup(),
   manual: 'manual',
 };
+
+/** A homepage on this dashboard itself (e.g. a repo whose GitHub homepage is
+ *  its page here) isn't a homepage: as a link it would lead back to the page
+ *  it's on, and it would earn the card a homepage's featured score. */
+const SITE_PREFIX = (() => {
+  try {
+    return canonUrl(new URL(config.deployment.base || '/', config.deployment.site).href);
+  } catch {
+    return null;
+  }
+})();
+function isThisSite(c: string): boolean {
+  return !!SITE_PREFIX && (c === SITE_PREFIX || c.startsWith(SITE_PREFIX + '/'));
+}
 
 function canonUrl(u?: string): string | null {
   if (!u) return null;
@@ -466,7 +481,7 @@ function buildProject(group: ConnectorResult[]): Project {
     .map((r) => r.homepage)
     .find((h) => {
       const c = canonUrl(h);
-      return c != null && !ownUrls.has(c);
+      return c != null && !ownUrls.has(c) && !isThisSite(c);
     });
 
   return {
