@@ -42,5 +42,6 @@
   "docker-compose-webhook": null,
   "nuxt-with-vue-cli-poc": null,
   "dockerized-android-debug-tools-poc": null,
-  "adb-relay": "https://repository-images.githubusercontent.com/1481275576/085d3ffd-4119-4110-bf45-8a1bd2519117"
+  "adb-relay": "https://repository-images.githubusercontent.com/1481275576/085d3ffd-4119-4110-bf45-8a1bd2519117",
+  "cal-link": null
 }
