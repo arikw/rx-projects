@@ -505,15 +505,15 @@ if (!project.retired) {
     if (href) installOptions.push({ key: st.key, name: st.name, note: st.note, href, icon: sourceIconPath(st.key) });
   }
   // The latest release, before Obtainium. An Android app's single APK is
-  // linked directly (GitHub's lasting "latest release's file" address, so it
-  // follows new releases); otherwise the release's page.
+  // linked directly (that release's file: names carry the version, so the
+  // daily build picks up the next one); otherwise the release's page.
   if (githubRepo) {
     const rel = await latestRelease(githubRepo);
     const repoUrl = githubRepo.replace(/\/+$/, '');
     if (rel.files > 0) installOptions.push({
       key: 'github', name: 'GitHub release',
-      note: rel.apkName ? 'Download the APK and install it by hand.' : rel.apk ? 'Download the latest APK and install it by hand.' : "Download the latest release's files.",
-      href: rel.apkName ? `${repoUrl}/releases/latest/download/${encodeURIComponent(rel.apkName)}` : `${repoUrl}/releases/latest`,
+      note: rel.apkUrl ? 'Download the APK and install it by hand.' : rel.apk ? 'Download the latest APK and install it by hand.' : "Download the latest release's files.",
+      href: rel.apkUrl ?? `${repoUrl}/releases/latest`,
       icon: sourceIconPath('github'),
     });
   }
