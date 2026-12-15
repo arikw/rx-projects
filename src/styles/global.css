@@ -2387,10 +2387,8 @@ a.filter-chip {
 /* Pressed: every button (and the link buttons: a project's links, Project
    stats) shrinks a little while held, so a tap or click visibly lands.
    The separate `scale` property leaves each button's own `transform`
-   (e.g. the arrows' centring) alone. */
-:is(button, a.card-source, .hero-stats-more, a.source-chip):not(:disabled) {
-  transition: scale 0.08s ease-out;
-}
+   (e.g. the arrows' centring) alone; no transition of its own, so the
+   buttons' colour transitions stay as they are. */
 :is(button, a.card-source, .hero-stats-more, a.source-chip):not(:disabled):active {
   scale: 0.94;
 }
