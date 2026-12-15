@@ -2,9 +2,9 @@
 // files does it have? Decides the project page's "Install with Obtainium"
 // button for Android projects (Obtainium installs and updates apps from a
 // repo's releases) and its install options' "latest release". One API call
-// per repo per build; the answer is kept in generated/.cache so a failed call
-// (rate limit, network) reuses the last known one instead of dropping the
-// button.
+// per repo only after a new release (see latestTag); the answer is kept in
+// generated/.cache so a failed call (rate limit, network) reuses the last
+// known one instead of dropping the button.
 
 import { readJsonCache, writeJsonCache } from './json-cache';
 
@@ -12,7 +12,8 @@ const CACHE = 'generated/.cache/github/apk-releases.json';
 /** apkUrl: the APK's download address when the release has exactly one
  *  (that release's own file; the site's daily build follows new releases). */
 type Release = { apk: boolean; files: number; apkUrl?: string };
-type Cache = Record<string, Release & { checkedAt: string }>;
+/** tag: the release the entry describes ('' when the repo has none). */
+type Cache = Record<string, Release & { tag?: string; checkedAt: string }>;
 const NONE: Release = { apk: false, files: 0 };
 
 let cache: Cache | null = null;
@@ -23,8 +24,41 @@ function repoKey(url: string): string | null {
   return m ? `${m[1]}/${m[2].replace(/\.git$/, '')}` : null;
 }
 
+/** Which release is the latest, without the API: the site's own
+ *  …/releases/latest redirects to …/releases/tag/<tag> (or to …/releases when
+ *  there is none). A plain page request, so it doesn't count against the
+ *  API's hourly limit. undefined when it can't tell (network, an odd answer). */
+async function latestTag(key: string): Promise<string | undefined> {
+  try {
+    const res = await fetch(`https://github.com/${key}/releases/latest`, {
+      method: 'HEAD',
+      redirect: 'manual',
+      headers: { 'User-Agent': 'live-dev-portfolio' },
+    });
+    const to = res.headers.get('location') ?? '';
+    const m = to.match(/\/releases\/tag\/([^?#]+)$/);
+    if (m) return decodeURIComponent(m[1]);
+    if (/\/releases\/?$/.test(to)) return '';
+  } catch {
+    /* network — fall through */
+  }
+  return undefined;
+}
+
 async function check(key: string): Promise<Release> {
   cache ??= readJsonCache<Cache>(CACHE, {});
+  // The same release as last time: what we read then still holds, so the
+  // API isn't asked again. It's asked only after a new release.
+  const tag = await latestTag(key);
+  const known = cache[key];
+  if (tag !== undefined && known && known.tag === tag) {
+    return { apk: known.apk, files: known.files ?? 0, ...(known.apkUrl ? { apkUrl: known.apkUrl } : {}) };
+  }
+  if (tag === '') {
+    cache[key] = { ...NONE, tag: '', checkedAt: new Date().toISOString() };
+    writeJsonCache(CACHE, cache);
+    return NONE;
+  }
   const headers: Record<string, string> = {
     Accept: 'application/vnd.github+json',
     'User-Agent': 'live-dev-portfolio',
@@ -35,12 +69,13 @@ async function check(key: string): Promise<Release> {
     let found: Release | null = null;
     if (res.status === 404) found = NONE; // no release (or no repo)
     else if (res.ok) {
-      const assets = ((await res.json()) as { assets?: Array<{ name?: string; browser_download_url?: string }> }).assets ?? [];
+      const rel = (await res.json()) as { tag_name?: string; assets?: Array<{ name?: string; browser_download_url?: string }> };
+      const assets = rel.assets ?? [];
       const apks = assets.filter((a) => /\.apk$/i.test(a.name ?? ''));
       found = { apk: apks.length > 0, files: assets.length, ...(apks.length === 1 && apks[0].browser_download_url ? { apkUrl: apks[0].browser_download_url } : {}) };
     }
     if (found) {
-      cache[key] = { ...found, checkedAt: new Date().toISOString() };
+      cache[key] = { ...found, ...(tag !== undefined ? { tag } : {}), checkedAt: new Date().toISOString() };
       writeJsonCache(CACHE, cache);
       return found;
     }
