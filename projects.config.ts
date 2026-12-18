@@ -146,7 +146,7 @@ const config: ProjectsConfig = {
     // },
   },
 
-  // "Install with Obtainium" on the detail page (Obtainium installs and
+  // Obtainium among the detail page's ways to install (Obtainium installs and
   // updates apps straight from GitHub releases). Automatic for projects tagged
   // `android` whose latest GitHub release ships an APK; list project ids (or
   // URL slugs) here to add it to others.

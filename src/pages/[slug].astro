@@ -361,7 +361,6 @@ const obtainium =
   (obtainiumListed || ((project.tags ?? []).includes('android') && (await hasApkRelease(githubRepo))))
     ? {
         install: `https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/${githubRepo}`,
-        latest: `${githubRepo.replace(/\/+$/, '')}/releases/latest`,
       }
     : null;
 const stats: StatChip[] = [];
@@ -718,43 +717,32 @@ function projectGroups(p: Project): string[] {
             scroll past a long article to find them. Desktop hides
             this; the sidebar's "Find it on" card carries the same
             chips there. */}
-        {/* Phones: the card's own number row, and a button down to the full
+        {/* Phones: the card's own number row, and a link down to the full
             Stats box, which there sits below the whole README. */}
         {stats.length > 0 && (
           <div class="hero-stats-mobile">
             <CardStats project={project} yearStyle="inline" plain />
-            <a class="hero-stats-more" href="#stats" data-smooth-scroll>
-              Project stats
+            <a class="hero-stats-more" href="#stats" aria-label="Project stats" data-smooth-scroll>
+              <span>Stats</span>
               <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
           </div>
         )}
+        {/* Install is the header's one button. Phones add the links, as plain
+            links beside it, without the stores its dialog already offers. */}
+        <div class="hero-actions">
         <div class="hero-chips-mobile" aria-label="Sources">
-          <CardSources project={project} layout="footer" icons />
+          <CardSources project={project} layout="footer" icons skip={installOptions.flatMap((o) => (o.href && !o.command ? [o.href] : []))} />
         </div>
-        {obtainium && (
-          <div class="install-cta">
-            <a class="obtainium-button" href={obtainium.install} target="_blank" rel="noopener">
-              <svg viewBox="68 96 63 63" aria-hidden="true">
-                {/* Obtainium's icon (github.com/ImranR98/Obtainium, assets/graphics/icon.svg), framed tight to the shape. */}
-                <path fill="currentColor" d={OBTAINIUM_ICON} />
-              </svg>
-              <span>Install with Obtainium</span>
-            </a>
-            <p class="install-note">
-              <a href="https://obtainium.imranr.dev/" target="_blank" rel="noopener">Obtainium</a> installs the app
-              from its releases and keeps it updated. Or <a href={obtainium.latest} target="_blank" rel="noopener">download the latest APK</a>.
-            </p>
-          </div>
-        )}
         {installOptions.length > 0 && (
           <div class="install-open-row">
             <button type="button" class="install-open" data-install-open aria-haspopup="dialog">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" /></svg>
-              <span>{obtainium ? 'All ways to install' : 'Install'}</span>
+              <span>Install</span>
             </button>
           </div>
         )}
+        </div>
       </div>
     </header>
 
@@ -1362,25 +1350,37 @@ function projectGroups(p: Project): string[] {
   .source-chip-icon { margin-right: 0.35em; }
   .hero-stats-mobile :global(.card-stats) { margin: 0; padding: 0; opacity: 1; }
   .hero-stats-mobile :global(.card-stat) { cursor: inherit; }
-  /* Spacing instead of the card's dots: a wrapped line would open with one. */
-  .hero-stats-mobile :global(.card-stats) { column-gap: 14px; }
-  .hero-stats-mobile :global(.card-stat::before) { display: none; }
+  /* The card's dots, each set in the gap before its number: at the start of a
+     wrapped line it falls outside the row, where it is clipped. */
+  .hero-stats-mobile :global(.card-stats) { --gap: 15px; column-gap: var(--gap); overflow-x: clip; }
+  .hero-stats-mobile :global(.card-stat) { position: relative; }
+  .hero-stats-mobile :global(.card-stat:not(:first-child)::before) {
+    position: absolute;
+    inset-inline-start: calc(var(--gap) / -2 - 1.5px);
+    margin: 0;
+  }
   .hero-stats-more {
     display: inline-flex;
     align-items: center;
-    gap: 4px;
-    padding: 4px 8px 4px 10px;
-    border: 1px solid var(--border);
-    border-radius: 6px;
-    background: var(--card-bg);
-    color: var(--fg);
-    font-size: 0.8rem;
+    gap: 2px;
+    /* Padding for the finger, taken back by the margin. */
+    padding: 8px 0;
+    margin-block: -8px;
+    color: var(--accent);
+    font-size: 0.88rem;
     text-decoration: none;
     white-space: nowrap;
-    /* At the end of the line (on a line of its own when the row wraps). */
+    /* At the end of the line. */
     margin-inline-start: auto;
   }
+  .hero-stats-more:hover, .hero-stats-more:focus-visible { text-decoration: underline; }
   .hero-stats-more svg { width: 14px; height: 14px; }
+  /* The narrowest phones: the chevron alone, so it stays on the numbers' line. */
+  @media (max-width: 380px) {
+    .hero-stats-more span { display: none; }
+    .hero-stats-more { padding-inline-start: 4px; }
+    .hero-stats-more svg { width: 18px; height: 18px; }
+  }
   /* The chevron points the way the text reads. */
   :global([dir='rtl']) .hero-stats-more svg { transform: scaleX(-1); }
   #stats { scroll-margin-top: 1rem; }
@@ -1389,11 +1389,32 @@ function projectGroups(p: Project): string[] {
     .hero-chips-mobile { display: block; }
     .hero-stats-mobile {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px 12px;
+      /* Numbers that need a second line wrap beside the link, which stays at
+         the end of their last line. */
+      /* Bottoms lined up: the numbers' row has no text baseline of its own
+         (its first item is an icon), and this lands the words on one line. */
+      align-items: flex-end;
+      gap: 8px;
       margin-top: 0.8rem;
     }
+    .hero-stats-mobile :global(.card-stats) { min-width: 0; }
+    .hero-stats-more { flex: none; }
+  }
+  @media (max-width: 380px) {
+    .hero-stats-mobile { column-gap: 4px; }
+    .hero-stats-mobile :global(.card-stats) { --gap: 13px; }
+  }
+  @media (max-width: 880px) {
+    .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 18px; margin-top: 1.35rem; }
+    /* Plain links carry 8px of padding for the finger: less margin, the
+       same space to see. */
+    .hero-actions:not(:has(.install-open-row)) { margin-top: 0.85rem; }
+    .hero-actions .install-open-row { order: -1; margin: 0; display: flex; }
+    /* The links flow in the same row as Install. */
+    .hero-actions .hero-chips-mobile,
+    .hero-actions .hero-chips-mobile :global(.card-sources) { display: contents; }
+    .hero-actions .hero-chips-mobile :global(.card-source) { background: none; border: 0; padding: 8px 0; }
+    .hero-actions .hero-chips-mobile :global(a.card-source:hover) { background: none; color: var(--accent); text-decoration: underline; transform: none; }
   }
 
   /* ─── Sidebar ───────────────────────────────────────────────── */
@@ -1479,10 +1500,6 @@ function projectGroups(p: Project): string[] {
   .tag-chips span { color: var(--muted); }
   .tag-chips a:hover,
   .tag-chips a:focus-visible { border-color: var(--accent); color: var(--accent); }
-  /* Install with Obtainium: Obtainium's purple, its icon. A theme can
-     restyle it (the wzmn theme makes it match its Share button). */
-  .install-cta { margin-top: 1rem; }
-
   /* Install: the header's button, and the dialog with the ways to install. */
   .install-open-row { margin-top: 1rem; }
   .install-open {
@@ -1511,6 +1528,34 @@ function projectGroups(p: Project): string[] {
     box-shadow: 0 20px 60px rgba(var(--shadow-rgb), 0.3);
   }
   .install-dialog::backdrop { background: rgba(0, 0, 0, 0.45); }
+  /* It rises into place over a dimming page, and leaves the same way: a small
+     rise on wide screens, a sheet from the bottom edge on phones. */
+  .install-dialog { --rise: 28px; opacity: 0; translate: 0 var(--rise); }
+  .install-dialog[open] { opacity: 1; translate: 0 0; }
+  .install-dialog::backdrop { opacity: 0; }
+  .install-dialog[open]::backdrop { opacity: 1; }
+  .install-dialog, .install-dialog::backdrop {
+    transition: opacity 0.22s ease-out, translate 0.3s cubic-bezier(0.2, 0.8, 0.2, 1),
+      display 0.3s allow-discrete, overlay 0.3s allow-discrete;
+  }
+  @starting-style {
+    .install-dialog[open] { opacity: 0; translate: 0 var(--rise); }
+    .install-dialog[open]::backdrop { opacity: 0; }
+  }
+  @media (max-width: 620px) {
+    .install-dialog {
+      --rise: 100%;
+      width: 100%;
+      max-width: none;
+      margin: auto 0 0;
+      border-width: 1px 0 0;
+      border-radius: 16px 16px 0 0;
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .install-dialog { --rise: 0px; }
+  }
   .install-dialog-head {
     display: flex;
     align-items: center;
@@ -1570,23 +1615,6 @@ function projectGroups(p: Project): string[] {
     cursor: pointer;
   }
   .install-action:hover, .install-action:focus-visible { border-color: var(--accent); outline: none; }
-  .obtainium-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 0.6rem 1rem;
-    border-radius: 8px;
-    background: linear-gradient(135deg, #9b58dc, #321c92);
-    color: #fff;
-    font-weight: 600;
-    font-size: 0.95rem;
-    text-decoration: none;
-  }
-  .obtainium-button svg { width: 18px; height: 18px; flex: none; }
-  .obtainium-button:hover,
-  .obtainium-button:focus-visible { filter: brightness(1.15); outline: none; }
-  .install-note { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.8rem; line-height: 1.4; }
-  .install-note a { color: var(--accent); }
   .downloads-list {
     margin: 0;
     padding: 0;

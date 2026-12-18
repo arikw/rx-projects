@@ -1,10 +1,10 @@
 // A GitHub repo's latest release: does it ship an Android APK, and how many
-// files does it have? Decides the project page's "Install with Obtainium"
-// button for Android projects (Obtainium installs and updates apps from a
+// files does it have? Decides whether the project page offers Obtainium
+// for Android projects (Obtainium installs and updates apps from a
 // repo's releases) and its install options' "latest release". One API call
 // per repo only after a new release (see latestTag); the answer is kept in
 // generated/.cache so a failed call (rate limit, network) reuses the last
-// known one instead of dropping the button.
+// known one instead of dropping the option.
 
 import { readJsonCache, writeJsonCache } from './json-cache';
 
