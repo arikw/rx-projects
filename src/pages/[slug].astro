@@ -487,21 +487,21 @@ for (const platform of project.sources) {
 // open in a dialog from the header's Install button, or on arrival when the
 // address ends in #install (a link to hand out: "how do I install it?").
 // A retired project's listings may be gone, so it gets none.
-type InstallOption = { key: string; name: string; note: string; icon?: string; iconViewBox?: string; href?: string; command?: string };
+type InstallOption = { key: string; name: string; short?: string; note: string; icon?: string; iconViewBox?: string; href?: string; command?: string };
 const installOptions: InstallOption[] = [];
 if (!project.retired) {
   const urls = [...new Set([...Object.values(project.sourceUrls ?? {}), project.url, project.homepage].filter(Boolean) as string[])];
   const find = (re: RegExp) => urls.find((u) => { try { return re.test(new URL(u).hostname + new URL(u).pathname); } catch { return false; } });
-  const STORES: Array<{ key: string; re: RegExp; name: string; note: string }> = [
-    { key: 'chrome', re: /^(chromewebstore\.google\.com|chrome\.google\.com\/webstore)/i, name: 'Chrome Web Store', note: 'Add it to Chrome, or to Edge, Brave and other Chromium browsers.' },
-    { key: 'firefox', re: /^addons\.mozilla\.org/i, name: 'Firefox Add-ons', note: 'Add it to Firefox.' },
-    { key: 'thunderbird', re: /^addons\.thunderbird\.net/i, name: 'Thunderbird Add-ons', note: 'Add it to Thunderbird.' },
-    { key: 'gnome', re: /^extensions\.gnome\.org/i, name: 'GNOME Extensions', note: 'Install it on the GNOME desktop.' },
+  const STORES: Array<{ key: string; re: RegExp; name: string; short?: string; note: string }> = [
+    { key: 'chrome', re: /^(chromewebstore\.google\.com|chrome\.google\.com\/webstore)/i, name: 'Chrome Web Store', short: 'Chrome', note: 'Add it to Chrome, or to Edge, Brave and other Chromium browsers.' },
+    { key: 'firefox', re: /^addons\.mozilla\.org/i, name: 'Firefox Add-ons', short: 'Firefox', note: 'Add it to Firefox.' },
+    { key: 'thunderbird', re: /^addons\.thunderbird\.net/i, name: 'Thunderbird Add-ons', short: 'Thunderbird', note: 'Add it to Thunderbird.' },
+    { key: 'gnome', re: /^extensions\.gnome\.org/i, name: 'GNOME Extensions', short: 'GNOME', note: 'Install it on the GNOME desktop.' },
     { key: 'google-play', re: /^play\.google\.com/i, name: 'Google Play', note: 'Install it on Android.' },
   ];
   for (const st of STORES) {
     const href = find(st.re);
-    if (href) installOptions.push({ key: st.key, name: st.name, note: st.note, href, icon: sourceIconPath(st.key) });
+    if (href) installOptions.push({ key: st.key, name: st.name, short: st.short, note: st.note, href, icon: sourceIconPath(st.key) });
   }
   // The latest release, before Obtainium. An Android app's single APK is
   // linked directly (that release's file: names carry the version, so the
@@ -510,7 +510,7 @@ if (!project.retired) {
     const rel = await latestRelease(githubRepo);
     const repoUrl = githubRepo.replace(/\/+$/, '');
     if (rel.files > 0) installOptions.push({
-      key: 'github', name: 'GitHub release',
+      key: 'github', name: 'GitHub release', short: 'GitHub',
       note: rel.apkUrl ? 'Download the APK and install it by hand.' : rel.apk ? 'Download the latest APK and install it by hand.' : "Download the latest release's files.",
       href: rel.apkUrl ?? `${repoUrl}/releases/latest`,
       icon: sourceIconPath('github'),
@@ -526,7 +526,7 @@ if (!project.retired) {
   const dockerUrl = find(/^hub\.docker\.com\/(r|_)\//i);
   const dockerImage = dockerUrl?.match(/hub\.docker\.com\/(?:r\/([^/]+\/[^/?#]+)|_\/([^/?#]+))/i);
   const image = dockerImage?.[1] ?? dockerImage?.[2];
-  if (image) installOptions.push({ key: 'docker', name: 'Docker Hub', note: 'Pull the image.', command: `docker pull ${image}`, href: dockerUrl, icon: sourceIconPath('docker') });
+  if (image) installOptions.push({ key: 'docker', name: 'Docker Hub', short: 'Docker', note: 'Pull the image.', command: `docker pull ${image}`, href: dockerUrl, icon: sourceIconPath('docker') });
 }
 
 const hasBanner = !!project.banner;
@@ -768,7 +768,7 @@ function projectGroups(p: Project): string[] {
               {o.command ? (
                 <button type="button" class="install-action" data-copy={o.command}>Copy</button>
               ) : (
-                <a class="install-action" href={o.href} target="_blank" rel="noopener">{o.key === 'github' ? 'Download' : o.key === 'obtainium' ? 'Add' : 'Open'}<span aria-hidden="true"> ↗</span></a>
+                <a class="install-action" href={o.href} target="_blank" rel="noopener">{o.key === 'github' || o.key === 'obtainium' ? (<><svg class="install-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" /></svg>{o.key === 'github' ? 'Download' : 'Install'}</>) : (<>Open<span aria-hidden="true"> ↗</span></>)}</a>
               )}
             </li>
           ))}
@@ -941,6 +941,30 @@ function projectGroups(p: Project): string[] {
       </main>
 
       <aside class="side-col">
+        {/* The ways to install, as in the Install dialog but short: name and
+            button, a shorter name (the note on hover). On phones, below the README. */}
+        {installOptions.length > 0 && (
+          <section class="side-card install-card">
+            <h2>Install</h2>
+            <ul class="install-side">
+              {installOptions.map((o) => (
+                <li data-install={o.key} title={o.note}>
+                  {o.icon && (
+                    <svg class="install-option-icon" viewBox={o.iconViewBox ?? '0 0 24 24'} aria-hidden="true"><path fill="currentColor" d={o.icon} /></svg>
+                  )}
+                  <span class="install-option-name">{o.short ?? o.name}</span>
+                  {o.command ? (
+                    <button type="button" class="install-action" data-copy={o.command}>Copy</button>
+                  ) : (
+                    <a class="install-action" href={o.href} target="_blank" rel="noopener">{o.key === 'github' || o.key === 'obtainium' ? (<><svg class="install-action-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" /></svg>{o.key === 'github' ? 'Download' : 'Install'}</>) : (<>Open<span aria-hidden="true"> ↗</span></>)}</a>
+                  )}
+                  {o.command && <code class="install-command">{o.command}</code>}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {stats.length > 0 && (
           <section class="side-card" id="stats">
             <h2>Stats</h2>
@@ -1614,7 +1638,26 @@ function projectGroups(p: Project): string[] {
     text-decoration: none;
     cursor: pointer;
   }
+  /* Download and Install carry the download mark (as the header's Install);
+     Open, to a store's page, the ↗ of a link out. */
+  .install-action-icon { width: 15px; height: 15px; margin-inline-end: 4px; flex: none; }
   .install-action:hover, .install-action:focus-visible { border-color: var(--accent); outline: none; }
+  .install-side { list-style: none; margin: 0; padding: 0; }
+  .install-side li {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    align-items: center;
+    column-gap: 10px;
+    padding: 10px 0;
+    border-top: 1px dashed var(--border);
+  }
+  .install-side li:first-child { border-top: 0; padding-top: 0; }
+  .install-side li:last-child { padding-bottom: 0; }
+  .install-side .install-option-icon { width: 20px; height: 20px; }
+  .install-side .install-option-name { font-size: 0.9rem; grid-column: 2; }
+  .install-side li > svg + .install-option-name { grid-column: auto; }
+  .install-side .install-action { font-size: 0.8rem; padding: 5px 10px; }
+  .install-side .install-command { grid-column: 1 / -1; margin-top: 8px; }
   .downloads-list {
     margin: 0;
     padding: 0;
@@ -2442,7 +2485,7 @@ function projectGroups(p: Project): string[] {
       const fromHash = () => { if (location.hash === '#install') open(); };
       fromHash();
       window.addEventListener('hashchange', fromHash);
-      dlg.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
+      document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => {
         b.addEventListener('click', async () => {
           const text = b.dataset.copy ?? '';
           try {
