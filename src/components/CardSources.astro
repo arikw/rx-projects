@@ -13,9 +13,11 @@ interface Props {
   layout?: 'footer' | 'title';
   /** Each link opens with its service's monochrome mark (project page). */
   icons?: boolean;
+  /** Addresses to leave out (the project page: stores its Install dialog offers). */
+  skip?: string[];
 }
 
-const { project: p, layout = 'footer', icons = false } = Astro.props;
+const { project: p, layout = 'footer', icons = false, skip = [] } = Astro.props;
 
 const SOURCE_TO_GROUP: Record<string, string> = getPlatformToSourceGroup();
 const seen = new Set<string>();
@@ -26,6 +28,7 @@ for (const s of p.sources) {
   seen.add(label);
   const group = SOURCE_TO_GROUP[s] ?? s;
   const href = p.sourceUrls?.[group];
+  if (href && skip.includes(href)) continue;
   chips.push({ s, label, href });
 }
 const homepageChip = resolveHomepageChip(p);

@@ -2389,6 +2389,6 @@ a.filter-chip {
    The separate `scale` property leaves each button's own `transform`
    (e.g. the arrows' centring) alone; no transition of its own, so the
    buttons' colour transitions stay as they are. */
-:is(button, a.card-source, .hero-stats-more, a.source-chip, a.obtainium-button):not(:disabled):active {
+:is(button, a.card-source, .hero-stats-more, a.source-chip):not(:disabled):active {
   scale: 0.94;
 }

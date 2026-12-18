@@ -402,9 +402,9 @@ export type ProjectsConfig = {
    *  project id (or its URL slug). Rendered as a "Downloads" card in the
    *  sidebar, under Stats. See {@link ProjectDownloads}. */
   downloads?: Record<string, ProjectDownloads>;
-  /** Android apps released as APKs on their GitHub repo's Releases: an
-   *  "Install with Obtainium" button on the project's detail page, plus a
-   *  link to the latest release. Project ids (or URL slugs). */
+  /** Android apps released as APKs on their GitHub repo's Releases:
+   *  Obtainium among the ways to install on the project's detail page.
+   *  Project ids (or URL slugs). */
   obtainium?: string[];
   /** Project slugs to pin at the top of the page. */
   featured: string[];
