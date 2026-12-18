@@ -441,65 +441,17 @@ body.changes-hidden .wz-eye .n { background: var(--muted); }
   .detail .main-col .gallery-section { margin-left: 0; margin-right: 0; padding: 0; }
 }
 
-/* Project page header on phones: the links (Chrome, GitHub, website…) are
-   buttons in the Share button's look — light card, navy text, a border and
-   the offset shadow — instead of pale chips that sink into the page. Below
-   them, the card's number row and a small All stats button down to the full
-   Stats box. */
-.detail .hero-chips-mobile .card-sources { gap: 8px; display: flex; flex-wrap: wrap; width: 100%; }
+/* Project page header on phones: the links (GitHub, website…) are plain
+   links in the page's text, so Install stays the only button. */
 .detail .hero-chips-mobile .card-source {
   font: 500 14px/1 var(--sans);
   letter-spacing: 0;
   text-transform: none;
   color: var(--navy);
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  box-shadow: 3px 3px 0 var(--paper2);
-  padding: 8px 9px;
+  box-shadow: none;
 }
-.detail .hero-chips-mobile a.card-source:hover,
-.detail .hero-chips-mobile a.card-source:focus-visible {
-  background: var(--navy);
-  color: var(--on-accent);
-  border-color: var(--navy);
-  box-shadow: 3px 3px 0 var(--blue);
-  transform: none;
-  outline: none;
-}
-.detail .hero-stats-mobile .card-stats { color: var(--fg); font-size: 14px; }
-.detail .hero-stats-more {
-  border-radius: 0;
-  font-family: var(--sans);
-  color: var(--navy);
-  box-shadow: 2px 2px 0 var(--paper2);
-}
-.detail .hero-stats-more:hover,
-.detail .hero-stats-more:focus-visible {
-  background: var(--navy);
-  border-color: var(--navy);
-  color: var(--on-accent);
-  box-shadow: 2px 2px 0 var(--blue);
-  outline: none;
-}
-
-/* Install with Obtainium (project pages): the Share button's shape, in
-   Obtainium's purple. On phones it's full width like Share, right above it. */
-.detail .install-cta .obtainium-button {
-  border-radius: 0;
-  font: 500 14px/1 var(--sans);
-  padding: 9px 12px;
-  border: 1px solid #321c92;
-  box-shadow: 3px 3px 0 var(--paper2);
-  background: linear-gradient(135deg, #9b58dc, #321c92);
-}
-.detail .install-cta .obtainium-button svg { width: 16px; height: 16px; }
-.detail .install-cta .obtainium-button:hover,
-.detail .install-cta .obtainium-button:focus-visible { filter: none; background: #321c92; box-shadow: 3px 3px 0 #9b58dc; }
-@media (max-width: 620px) {
-  .detail .install-cta .obtainium-button { display: flex; width: 100%; justify-content: center; padding: 12px; }
-  .detail .install-cta { margin-top: 22px; }
-  .detail .install-note { text-align: center; }
-}
+.detail .hero-stats-mobile .card-stats { color: var(--fg); }
+.detail .hero-stats-more { color: var(--navy); }
 
 /* ---- Footer (Footer.astro) -------------------------------------------------
    A screen strip like the top bar closes the page. It replaces the
@@ -614,19 +566,29 @@ html.wz-arrive.from-crt .page { animation-delay: 0.25s; }
 }
 .detail .discovery .carousel-arrow:disabled:hover { transform: translateY(-50%); }
 
-/* Install (a project page): the button in the Share look, the dialog a
-   square card with the offset shadow, its name in the computer's font. */
+/* Install (a project page): the one main button. Blue over a navy shadow, so
+   it stands out of the page; plain navy is how the others look when pointed
+   at, and reads as pressed. The dialog: a square card with the offset shadow
+   (a sheet on phones), its name in the computer's font. */
 .detail .install-open-row .install-open {
-  font: 500 14px/1 var(--sans);
-  color: var(--navy);
-  background: var(--card-bg);
-  border: 1px solid var(--border);
-  box-shadow: 3px 3px 0 var(--paper2);
-  padding: 10px 14px;
+  font: 500 15px/1 var(--sans);
+  color: var(--on-accent);
+  background: var(--blue-ink);
+  border: 1px solid var(--navy);
+  border-radius: 0;
+  box-shadow: 3px 3px 0 var(--navy);
+  padding: 10px 18px;
 }
-.detail .install-open-row .install-open:hover,
-.detail .install-open-row .install-open:focus-visible { filter: none; background: var(--navy); color: var(--on-accent); border-color: var(--navy); box-shadow: 3px 3px 0 var(--blue); }
+.detail .install-open-row .install-open:focus-visible { filter: none; outline: 2px solid var(--blue); outline-offset: 5px; }
+@media (hover: hover) {
+  .detail .install-open-row .install-open:hover { filter: brightness(1.12); }
+}
 .detail .install-dialog { border-color: var(--navy); box-shadow: 6px 6px 0 var(--paper2); }
+/* It rises for everyone (reduced-motion setting or not), like the arrival. */
+.detail .install-dialog { --rise: 28px; }
+@media (max-width: 620px) {
+  .detail .install-dialog { --rise: 100%; box-shadow: none; border-radius: 0; }
+}
 .detail .install-dialog::backdrop { background: rgba(14, 26, 48, 0.55); }
 .detail .install-dialog-head h2 { font: 400 24px/1.1 var(--dos); color: var(--navy); }
 .detail .install-option-icon { color: var(--navy); }
@@ -645,24 +607,21 @@ html.wz-arrive.from-crt .page { animation-delay: 0.25s; }
    3px; a 2px shadow stays) in a quick slide, instead of the template's
    shrink. `translate` leaves each button's own `transform` alone. The
    transition list keeps the buttons' colour changes. */
-:is(.wz-share, .wz-eye, .filter-dd, .show-more, .obtainium-button, .install-open, .install-action,
-    .detail .main-col .carousel-arrow, .detail .discovery .carousel-arrow, .review-carousel .review-arrow,
-    .detail .hero-chips-mobile a.card-source, .hero-stats-more) {
+:is(.wz-share, .wz-eye, .filter-dd, .show-more, .install-open, .install-action,
+    .detail .main-col .carousel-arrow, .detail .discovery .carousel-arrow, .review-carousel .review-arrow) {
   transition: translate 70ms ease-out, box-shadow 70ms ease-out,
     background-color 0.15s, color 0.15s, border-color 0.15s;
 }
-:is(.wz-share, .wz-eye, .filter-dd, .show-more, .obtainium-button, .install-open,
-    .detail .main-col .carousel-arrow, .detail .discovery .carousel-arrow, .review-carousel .review-arrow,
-    .detail .hero-chips-mobile a.card-source):not(:disabled):active {
+:is(.wz-share, .wz-eye, .filter-dd, .show-more, .install-open,
+    .detail .main-col .carousel-arrow, .detail .discovery .carousel-arrow, .review-carousel .review-arrow):not(:disabled):active {
   scale: none;
   translate: 1px 1px;
   box-shadow: 2px 2px 0 var(--paper2) !important;
 }
 /* Pointed at first (wider screens), the shadow is already blue. */
 :is(.wz-share, .wz-eye, .filter-dd, .show-more,
-    .detail .main-col .carousel-arrow, .detail .discovery .carousel-arrow, .review-carousel .review-arrow,
-    .detail .hero-chips-mobile a.card-source):not(:disabled):hover:active { box-shadow: 2px 2px 0 var(--blue) !important; }
-.detail .install-cta .obtainium-button:hover:active { box-shadow: 2px 2px 0 #9b58dc !important; }
-/* Project stats has a 2px shadow: half of it. */
+    .detail .main-col .carousel-arrow, .detail .discovery .carousel-arrow, .review-carousel .review-arrow):not(:disabled):hover:active { box-shadow: 2px 2px 0 var(--blue) !important; }
+.detail .install-open-row .install-open:active { box-shadow: 2px 2px 0 var(--navy) !important; }
+/* The dialog's buttons have a 2px shadow: half of it. */
 .detail .install-action:active { scale: none; translate: 1px 1px; box-shadow: 1px 1px 0 var(--paper2) !important; }
-.hero-stats-more:active { scale: none; translate: 1px 1px; box-shadow: 1px 1px 0 var(--paper2) !important; }
+.hero-stats-more:active { scale: none; }
