@@ -2,9 +2,9 @@
   "arikw/wrappli": {
     "apk": true,
     "files": 1,
-    "apkUrl": "https://github.com/arikw/wrappli/releases/download/v0.1.12/wrappli.apk",
-    "tag": "v0.1.12",
-    "checkedAt": "2026-12-20T01:12:11.202Z"
+    "apkUrl": "https://github.com/arikw/wrappli/releases/download/v0.1.13/wrappli.apk",
+    "tag": "v0.1.13",
+    "checkedAt": "2026-12-25T01:11:26.996Z"
   },
   "arikw/android-permissions-explorer": {
     "apk": false,

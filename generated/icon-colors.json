@@ -33,6 +33,7 @@
     "https://raw.githubusercontent.com/arikw/wrappli/master/fastlane/metadata/android/en-US/images/icon.png": "#208f75",
     "https://arikw.github.io/medication-timing-pwa/icons/icon.svg": "#557967",
     "https://wzmn.net/favicon.svg": "#e3e8df",
-    "https://arikw.github.io/cal-link/icon.svg": "#2b6f6b"
+    "https://arikw.github.io/cal-link/icon.svg": "#2b6f6b",
+    "https://raw.githubusercontent.com/arikw/messages/main/app/src/main/ic_launcher-playstore.png": "#0b6a1b"
   }
 }
