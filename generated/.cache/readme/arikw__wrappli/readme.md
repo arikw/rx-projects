@@ -25,23 +25,28 @@ home-screen shortcut:
 
 ## Features
 
-- **Quick setup**: share a link or type an address, and the site's name, icon and colors are filled in
+- **Quick setup**: share a link, or type an address or a site's name, and the name, icon and colors are filled in
+- **HTML files**: make an app from an HTML file on your phone
 - **Multiple accounts**: each app has its own sign-ins and storage, and you can make copies of an app
 - **VPN friendly**: VPN and firewall apps that work per app, such as RethinkDNS, can treat each site separately
 - **Icon editor**: your own picture, background, size, shape and color
-- **Layout**: a header bar, a floating menu button or full screen
+- **Layout**: a header bar, a floating menu button or no menu at all, with or without the system bars
 - **Dark mode**: for each app, also on sites that don't have one
 - **Reader view**: only the article's text and pictures
 - **Zoom and text size**: pinch to zoom works on every site
 - **Find in page**: search for words on the page you're reading
 - **Ad blocking**: blocks ads and trackers, with the filter lists you choose
 - **User scripts**: add them from Greasy Fork, a link or a file
+- **Extensions (experimental)**: Chrome and Firefox extensions, such as uBlock Origin, added once and turned on in the apps you choose
 - **Push notifications**: from sites that offer them, also while the app is closed
 - **Background playback**: sound keeps playing with the screen off, with lock screen controls
 - **Picture-in-picture**: full-screen video continues in a small floating window
 - **Link handling**: links to a site open in its app, and links to other sites can open in their own apps
+- **Offline use (experimental)**: pages you visited can open without a connection
 - **Auto refresh**: reloads the page at the interval you set
+- **Passwords and passkeys**: each app can save and fill its own, encrypted on your phone (off until you turn it on)
 - **App lock**: opens with your fingerprint, face or screen lock
+- **Incognito**: an app can forget everything each time it closes
 - **Site permissions**: allow the camera, microphone and location for each site
 - **Secure connections**: unencrypted pages are blocked, with exceptions for devices at home
 - **Sharing**: send an app with its settings as a link
@@ -76,14 +81,16 @@ apps again. Android's own backup works too, when it is end-to-end encrypted (See
 ## Install
 
 <a href="https://apps.obtainium.imranr.dev/redirect?r=obtainium://add/https://github.com/arikw/wrappli"><img src="https://raw.githubusercontent.com/ImranR98/Obtainium/main/assets/graphics/badge_obtainium.png" alt="Get it on Obtainium" height="54"></a>
+<a href="https://orionstore.pages.dev/"><img src="https://img.shields.io/badge/Get_it_on-Orion_Store-7478F8?style=for-the-badge&labelColor=3F40C0" alt="Get it on Orion Store" height="54"></a>
 
 - **Obtainium**: tap the button on your phone, or add `https://github.com/arikw/wrappli` in
   Obtainium; it installs and updates Wrappli from the releases here.
+- **Orion Store**: an open-source app store that installs from GitHub releases; Wrappli is listed there.
 - **F-Droid**: planned.
 
 Android 10 or later, on phones, tablets and Android TV. No Google Play Services, no analytics, no telemetry: Wrappli only connects to
 the sites you ask it to read, and once a day to GitHub to see if there is a new Wrappli version (it
-sends nothing about you or your apps; turn it off under ⋮ → **Check for updates**). Installed with
+sends nothing about you or your apps; turn it off under **Check for updates** in Wrappli's menu or settings). Installed with
 Obtainium or an app store, this check starts off.
 
 ### The APK is built from this code
